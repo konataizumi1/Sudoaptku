@@ -378,7 +378,10 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
                           final side = wide
                               ? max(
                                   230.0,
-                                  min(min(w - pad - gap, 660.0), h - 24),
+                                  min(
+                                    min(w - pad - gap, 660.0),
+                                    h - (h < 320 ? 10 : 24),
+                                  ),
                                 )
                               : max(min(w, 260.0), min(min(w, 585.0), h - 206));
                           final board = SizedBox.square(
