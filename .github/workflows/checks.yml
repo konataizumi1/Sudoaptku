@@ -14,7 +14,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.3'
@@ -25,7 +25,7 @@ jobs:
       - run: flutter test --no-pub
       - run: flutter build web --release --no-web-resources-cdn --no-pub
       - run: dart tool/web.dart
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web
           path: build/web
@@ -46,8 +46,8 @@ jobs:
             target: android
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
         if: matrix.target == 'android'
         with:
           distribution: temurin
@@ -64,7 +64,8 @@ jobs:
       - if: matrix.target == 'windows'
         run: |
           flutter build windows --release --no-pub
-          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath Sudoaptku-v0.1-windows-x64.zip
+          if ($LASTEXITCODE) { throw 'Windows compilation failed' }
+          ./tool/package-windows.ps1
       - if: matrix.target == 'linux'
         run: |
           flutter build linux --release --no-pub
@@ -74,7 +75,7 @@ jobs:
           flutter build apk --release --no-pub
           cp build/app/outputs/apk/release/*unsigned.apk android-unsigned.apk
       - if: matrix.target != 'ios'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target }}
           if-no-files-found: error
