@@ -1,0 +1,41 @@
+# Sudoaptku · 2026-12-14
+
+## Current state
+
+v0.1 (0.1.0+1) is the initial playable pre-release. Public development uses [konataizumi1/Sudoaptku](https://github.com/konataizumi1/Sudoaptku) on main. Keep the existing application ID and Android signing identity. No project license has been selected.
+
+Classic and Killer support four logical difficulty grades. The app includes 128 procedurally generated and independently verified puzzles. The library is a starting cache. Ongoing generation uses native isolates or a web worker, rejects ungraded and non-unique boards and persists a small reserve. The independent solver, benchmark methodology, all eight distributions and reproducible commands are in [TESTING.md](TESTING.md).
+
+Implemented controls include touch, keyboard, mouse, eraser, notes, automatic cleanup, fill notes, undo and redo, cage combinations, logical hints, optional assistance, mistake limits, pause, restart, completion and statistics. The versioned save retains one game, two copies of its state and up to 150 edits. Screenshots in docs show the Windows debug app.
+
+## Verification and builds
+
+- Flutter 3.50.3 stable, Dart 3.14.3, Java 21 and Android SDK on Windows 11. The local Flutter SDK is ignored in .tools. Gradle uses an isolated cache there. Microsoft C++ Build Tools 2022 and the Windows SDK were installed.
+- All 13 pure Dart tests passed locally. The independent stress run counted 2,000 accepted puzzles with zero failures and no budget skips. An additional 800-puzzle latency run informed the reserve sizes. The bank reproduction test checks every shipped entry against its seed.
+- Android release signing and package verification passed. The manifest contains only the app-scoped receiver permission. On a Galaxy Z Fold5 a pencil mark and elapsed time survived a force-stop and cold start. Undo restored the previous position. Updating to the final v0.1 APK with ADB preserved the puzzle, timer and redo history. The release key is external to Git. See [BUILD.md](BUILD.md).
+- Windows debug compiled and ran locally. Both game modes were inspected. Application Control blocks the native Flutter test runner and Windows release gen_snapshot on this host. Windows release builds run in GitHub Actions. Local Flutter browser tests timed out during initialization. Linux CI runs the widget suite.
+- A release web build passed the Edge offline smoke test including notes, reload, pause, generator worker and local-only resources. Additional browser checks finished Classic Expert and Killer Expert by keyboard with statistics saved. Simulating an exhausted bank offline filled all 18 slots, restored them on reload and left the seed cursor idle.
+- [Initial CI](https://github.com/konataizumi1/Sudoaptku/actions/runs/49370493529) built all targets, including unsigned Runner.app with Xcode on macOS. No signed IPA, macOS local build or physical iOS test. The next verification caught a 247-pixel board on a 568 × 320 screen. Reduced vertical margins fixed this without weakening the assertion. A later Windows CMake install failure was addressed by packaging MSVC libraries after compilation.
+- [Release verification](https://github.com/konataizumi1/Sudoaptku/actions/runs/49374614948/job/151956388750) passed formatting on 26 files, static analysis, all 15 tests, web compilation and offline packaging. The verification job reported no annotations.
+
+## Remaining work
+
+- Calibrate grades with experienced players. The solver uses a specific deduction order. Some valid harder puzzles are deliberately rejected. Hints explain a forced placement but do not step through every intermediate elimination.
+- Check low-end Android performance, folded-to-unfolded transitions, large accessibility text, physical iOS devices and desktop Linux usability. The desktop packages need broader clean-machine testing.
+- Freshness is local to the save. All consumed bundled solutions stay excluded. Generated solution matching retains the last 4,096. Under unusually rapid restarts a player can exhaust the reserve and see a cancellable generation wait. Clearing site or application storage removes progress.
+- Graphify 0.9.129 runs locally with no model calls. Use `python tool/graph.py` to refresh graphify-out/graph.json, graph.html and GRAPH_REPORT.md. Dart imports and architecture references are added explicitly. Some platform configuration and Linux C header symbols are missing from automatic extraction. Confirm findings with source.
+
+## Resume in PowerShell
+
+```powershell
+$env:PATH = "$PWD\.tools\flutter\bin;$env:PATH"
+$env:ANDROID_HOME = "$HOME\AppData\Local\Android\Sdk"
+$env:GRADLE_USER_HOME = "$PWD\.tools\gradle"
+rtk git status --short
+flutter pub get
+dart analyze lib test tool
+dart test test/engine_test.dart test/game_test.dart test/catalog_test.dart test/reserve_test.dart -r expanded
+.\tool\desktop.ps1
+```
+
+For production build and sideloading commands see [BUILD.md](BUILD.md). If environment tokens shadow a working GitHub CLI login, remove GH_TOKEN and GITHUB_TOKEN only from the current shell and check `gh auth status`. Before shipping a later version, increment the build number, change filenames in the packaging scripts and workflow, and follow AGENTS.md.

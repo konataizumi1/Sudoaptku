@@ -1,0 +1,38 @@
+# Sudoaptku
+
+A quiet, offline Sudoku game for people who like difficult puzzles. Play **Classic** or **Killer** Sudoku with a shared Flutter interface on phones, tablets and desktops. No ads, accounts, analytics or subscriptions.
+
+[Download the latest builds](https://github.com/konataizumi1/Sudoaptku/releases) · [Build from source](BUILD.md) · [Development status](PROGRESS.md)
+
+## Play
+
+Choose **New game**, a mode and a difficulty from Easy through Expert. In Killer, the digits inside a dashed cage add up to its corner number and cannot repeat. **Sums** shows the remaining combinations for the selected cage.
+
+- Select a cell and tap a digit. The smaller number on each button counts remaining copies.
+- Toggle **Notes** for pencil marks. **Fill notes** in the game menu replaces them with valid candidates. Undo restores the previous marks.
+- Use Settings to switch themes, hide assistance or enable mistake checks. A marked corner and underline flag conflicts. Undo never refunds a counted mistake.
+- On a keyboard use arrows, digits, Delete or Backspace, N for notes and P to pause. Ctrl or Command with Z undoes an edit. Add Shift to redo, or use Ctrl+Y.
+
+Progress, history, time and statistics stay on the device. Starting a new puzzle replaces the current one. Clearing application or browser data removes saves.
+
+![Classic Sudoku on Windows](docs/classic.jpg)
+
+![Expert Killer Sudoku on Windows](docs/killer.jpg)
+
+## Install
+
+| Platform | Instructions |
+| --- | --- |
+| Android | Open the signed APK from Releases. Install updates over the existing app to preserve progress. |
+| Windows x64 | Extract the whole ZIP, then run `sudoaptku.exe` beside its data folder and DLLs. |
+| Linux x64 | Extract the tarball and run `./sudoaptku` from the extracted directory. Requires a GTK 3 desktop. |
+| Web | Extract the web ZIP and serve the directory over localhost or HTTPS. After the first successful load and cache installation the game can reload offline. |
+| iOS | The macOS workflow compiles an unsigned device app. [Signing and device setup](BUILD.md#ios) require Xcode and Apple provisioning. No IPA is provided. |
+
+## Development
+
+The v0.1 pre-release starts with 128 puzzles generated locally from seeds, 16 per mode and difficulty. All are independently verified and reproducible. The offline generator keeps creating new puzzles in every category. It replenishes the reserve only when fewer than two unused puzzles remain, or three on Expert. Every accepted puzzle has one solution and a complete supported logical solving path. Difficulty is an estimate based on that path. Experienced-player calibration is ongoing.
+
+Use Flutter 3.50.3. Run `flutter pub get`, then `flutter run -d windows`, `flutter run -d linux`, or `flutter run` with a connected phone. See [testing](TESTING.md), [architecture](ARCHITECTURE.md) and [changes](CHANGELOG.md).
+
+Roboto is distributed with its [upstream license](assets/fonts/roboto_license.txt).
