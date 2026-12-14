@@ -5,7 +5,7 @@ import 'package:sudoaptku/engine/model.dart';
 import 'package:sudoaptku/engine/logic.dart';
 import 'package:sudoaptku/engine/generator.dart';
 import 'package:sudoaptku/engine/solver.dart';
-import 'verify.dart';
+import '../test/verify.dart';
 
 void main(List<String> args) {
   final count = int.parse(args.first);

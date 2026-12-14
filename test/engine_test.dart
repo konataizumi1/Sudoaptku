@@ -4,7 +4,7 @@ import 'package:sudoaptku/engine/model.dart';
 import 'package:sudoaptku/engine/solver.dart';
 import 'package:sudoaptku/engine/logic.dart';
 import 'package:sudoaptku/engine/generator.dart';
-import '../tool/verify.dart';
+import 'verify.dart';
 
 const givens =
     '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
