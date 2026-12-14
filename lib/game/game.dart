@@ -163,7 +163,7 @@ class Game {
     final h = logic.hint;
     if (h == null) return 'No supported deduction found.';
     selected = h.cell;
-    return '${h.reason}\n${location(selected)} must be ${h.digit}.';
+    return '${h.reason}\nLook at ${location(selected)}.';
   }
 
   String location(int i) => 'row ${i ~/ 9 + 1}, column ${i % 9 + 1}';

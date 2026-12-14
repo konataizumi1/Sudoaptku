@@ -77,8 +77,23 @@ class Logic {
         : null;
   }
 
-  bool _place(int i, int d, Technique t) {
-    hint ??= (cell: i, digit: d, reason: {..._path, t.label}.join(' → '));
+  bool _place(int i, int d, Technique t, [List<int>? unit]) {
+    if (hint == null) {
+      final index = unit == null ? -1 : units.indexOf(unit);
+      final where = index < 9
+          ? 'row ${index + 1}'
+          : index < 18
+          ? 'column ${index - 8}'
+          : 'box ${index - 17}';
+      final why = unit == null
+          ? 'Only $d remains in this cell.'
+          : 'Only this cell can hold $d in $where.';
+      hint = (
+        cell: i,
+        digit: d,
+        reason: '${{..._path, t.label}.join(" → ")}\n$why',
+      );
+    }
     values[i] = d;
     masks[i] = bit(d);
     for (final p in peers[i]) {
@@ -130,7 +145,7 @@ class Logic {
       for (final i in u) {
         final only = masks[i] & ~many;
         if (values[i] == 0 && size(only) == 1)
-          return _place(i, only.bitLength, Technique.hidden);
+          return _place(i, only.bitLength, Technique.hidden, u);
       }
     }
     for (final c in cages) {

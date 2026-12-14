@@ -54,7 +54,7 @@ void main() {
       expect(g.notes.every((v) => v == 0), isTrue);
       final logic = Logic(p.clues, p.cages)..solve(one: true);
       expect(logic.hint!.digit, p.solution[logic.hint!.cell]);
-      expect(g.hint(), contains('must be'));
+      expect(g.hint(), contains('Look at row'));
       final i = g.selected;
       s.prefs.check = true;
       s.prefs.limit = 3;

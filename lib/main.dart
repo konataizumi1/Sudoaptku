@@ -1,9 +1,8 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'engine/generator.dart';
+import 'engine/preload.dart';
 import 'engine/model.dart';
 import 'game/game.dart';
 import 'game/session.dart';
@@ -59,9 +58,6 @@ class Play extends StatefulWidget {
   State<Play> createState() => _PlayState();
 }
 
-Puzzle? _batch((Mode, Level, int) job) =>
-    generate(job.$1, job.$2, job.$3, attempts: 6);
-
 class _PlayState extends State<Play> with WidgetsBindingObserver {
   final random = Random();
   final cache = <(Mode, Level), Puzzle>{};
@@ -91,13 +87,19 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
   }
 
   Future<void> replenish(Mode mode, Level level) async {
-    if (kIsWeb || !widget.app.generateAhead) return;
+    if (!widget.app.generateAhead) return;
     final id = ++generation;
     final seed = random.nextInt(1 << 30);
     for (int batch = 0; batch < 12 && mounted && id == generation; batch++) {
       await Future<void>.delayed(const Duration(milliseconds: 300));
       if (!mounted || id != generation || background) return;
-      final next = await compute(_batch, (mode, level, seed + batch * 6));
+      Puzzle? next;
+      try {
+        next = await preload(mode, level, seed + batch * 6);
+      } catch (e) {
+        debugPrint('Using bundled puzzles: $e');
+        return;
+      }
       if (!mounted || id != generation) return;
       if (next != null && !session.recent.contains(next.solution.join())) {
         cache[(mode, level)] = next;
@@ -369,8 +371,8 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
                     ? finished()
                     : LayoutBuilder(
                         builder: (ctx, b) {
-                          final w = b.maxWidth - 24, h = b.maxHeight;
-                          final wide = w >= 575 && (w > h * 1.15 || w >= 850);
+                          final w = max(1.0, b.maxWidth - 24), h = b.maxHeight;
+                          final wide = w >= 495 && (w > h * 1.15 || w >= 850);
                           final gap = wide ? min(44.0, w * .04) : 0.0;
                           final pad = wide ? min(302.0, w * .36) : 0.0;
                           final side = wide
@@ -424,7 +426,9 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
                               ),
                             ],
                           );
-                          final height = wide ? max(side, 288.0) : side + 198;
+                          final height = wide
+                              ? max(side, min(288.0, h))
+                              : side + 198;
                           return Center(
                             child: SingleChildScrollView(
                               child: SizedBox(
