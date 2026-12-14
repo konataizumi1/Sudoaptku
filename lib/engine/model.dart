@@ -4,6 +4,7 @@ enum Level { easy, medium, hard, expert }
 
 typedef Json = Map<String, dynamic>;
 const full = 511;
+const batchSize = 6;
 int bit(int digit) => digit == 0 ? 0 : 1 << (digit - 1);
 int size(int m) => counts[m];
 final counts = List.generate(

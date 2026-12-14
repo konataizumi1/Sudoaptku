@@ -17,7 +17,7 @@ void main() {
       Mode.values[data[0]],
       Level.values[data[1]],
       data[2],
-      attempts: 6,
+      attempts: batchSize,
     );
     send(jsonEncode(puzzle?.encode()).toJS);
   }).toJS;

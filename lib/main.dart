@@ -18,7 +18,7 @@ Future<void> main() async {
   final library = Library(await rootBundle.loadString('assets/puzzles.json'));
   final session = await store.read();
   if (session.game == null)
-    session.start(library.choose(Mode.classic, Level.easy, [], Random()));
+    session.start(session.take((Mode.classic, Level.easy), library, Random())!);
   runApp(Sudoaptku(session, library, store.write, recovered: store.recovered));
 }
 
@@ -60,7 +60,7 @@ class Play extends StatefulWidget {
 
 class _PlayState extends State<Play> with WidgetsBindingObserver {
   final random = Random();
-  final cache = <(Mode, Level), Puzzle>{};
+  bool waiting = false;
   Session get session => widget.app.session;
   Preferences get prefs => session.prefs;
   Game get g => session.game!;
@@ -82,30 +82,50 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
       if (widget.app.recovered)
         message('Could not read the latest save. Loaded available progress.');
       persist();
-      replenish(g.puzzle.mode, g.puzzle.level);
+      replenish();
     });
   }
 
-  Future<void> replenish(Mode mode, Level level) async {
-    if (!widget.app.generateAhead) return;
+  Future<void> replenish() async {
+    if (!widget.app.generateAhead || waiting || background || g.paused) return;
     final id = ++generation;
-    final seed = random.nextInt(1 << 30);
-    for (int batch = 0; batch < 12 && mounted && id == generation; batch++) {
-      await Future<void>.delayed(const Duration(milliseconds: 300));
-      if (!mounted || id != generation || background) return;
-      Puzzle? next;
+    try {
+      await session.refill(
+        widget.app.library,
+        (g.puzzle.mode, g.puzzle.level),
+        preload,
+        () => !mounted || id != generation || background || g.paused,
+        persist,
+      );
+    } catch (e) {
+      debugPrint('Puzzle refill interrupted: $e');
+    }
+  }
+
+  Future<void> startGame(Selection choice) async {
+    final id = ++generation;
+    var next = session.take(choice, widget.app.library, random);
+    if (next == null) {
+      setState(() => waiting = true);
       try {
-        next = await preload(mode, level, seed + batch * 6);
+        next = await session.produce(
+          choice,
+          preload,
+          () => !mounted || id != generation || background,
+        );
       } catch (e) {
-        debugPrint('Using bundled puzzles: $e');
-        return;
-      }
-      if (!mounted || id != generation) return;
-      if (next != null && !session.recent.contains(next.solution.join())) {
-        cache[(mode, level)] = next;
-        return;
+        debugPrint('Puzzle generation interrupted: $e');
+      } finally {
+        if (mounted) setState(() => waiting = false);
       }
     }
+    if (!mounted || id != generation || background) return;
+    if (next == null) {
+      message('No new verified puzzle yet. Please try again.');
+      return;
+    }
+    session.start(next);
+    replenish();
   }
 
   @override
@@ -118,7 +138,12 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     background = state != AppLifecycleState.resumed;
-    if (background) persist();
+    if (background) {
+      generation++;
+      persist();
+    } else {
+      replenish();
+    }
   }
 
   Future<void> persist() async {
@@ -175,12 +200,7 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
           case 'New game':
             final choice = await chooseGame(context, g);
             if (choice == null || !mounted) return;
-            final (m, l) = choice;
-            final p =
-                cache.remove(choice) ??
-                widget.app.library.choose(m, l, session.recent, random);
-            session.start(p);
-            replenish(m, l);
+            await startGame(choice);
           case 'Settings':
             await settings(context, session, () {
               widget.theme();
@@ -244,6 +264,7 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
       }
     } else if (name == 'Pause' && !g.complete && !g.failed(prefs)) {
       g.paused = !g.paused;
+      if (!g.paused) replenish();
     } else if (!blocked) {
       switch (name) {
         case 'Undo':
@@ -303,6 +324,24 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    if (waiting) {
+      return Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(height: 16),
+              const Text('Checking a fresh puzzle…'),
+              TextButton(
+                onPressed: () => generation++,
+                child: const Text('Cancel'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return Scaffold(
       body: SafeArea(
         child: Focus(

@@ -85,7 +85,12 @@ void main() {
     final b = generate(Mode.classic, Level.easy, 20)!;
     final library = Library('[]')..puzzles.addAll([a, b]);
     expect(
-      library.choose(Mode.classic, Level.easy, [a.solution.join()], Random(0)),
+      library.choose(
+        Mode.classic,
+        Level.easy,
+        (p) => p.solution.join() == a.solution.join(),
+        Random(0),
+      ),
       b,
     );
   });
