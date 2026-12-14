@@ -1,12 +1,12 @@
 {
-    "name": "sudoaptku",
-    "short_name": "sudoaptku",
+    "name": "Sudoaptku",
+    "short_name": "Sudoaptku",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#181818",
+    "theme_color": "#181818",
+    "description": "Offline Classic and Killer Sudoku.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -33,3 +33,4 @@
         }
     ]
 }
+
