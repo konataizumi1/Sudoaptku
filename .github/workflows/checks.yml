@@ -1,0 +1,83 @@
+name: Check and build
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+      - run: flutter build web --release --no-web-resources-cdn --no-pub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: build/web
+  platforms:
+    needs: verify
+    if: github.event_name != 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux
+          - os: windows-latest
+            target: windows
+          - os: macos-latest
+            target: ios
+          - os: ubuntu-latest
+            target: android
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        if: matrix.target == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - if: matrix.target == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          cache: true
+      - run: flutter pub get
+      - if: matrix.target == 'ios'
+        run: flutter build ios --release --no-codesign --no-pub
+      - if: matrix.target == 'windows'
+        run: |
+          flutter build windows --release --no-pub
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath Sudoaptku-v0.1-windows-x64.zip
+      - if: matrix.target == 'linux'
+        run: |
+          flutter build linux --release --no-pub
+          tar -C build/linux/x64/release/bundle -czf Sudoaptku-v0.1-linux-x64.tar.gz .
+      - if: matrix.target == 'android'
+        run: |
+          flutter build apk --release --no-pub
+          cp build/app/outputs/apk/release/*unsigned.apk android-unsigned.apk
+      - if: matrix.target != 'ios'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          if-no-files-found: error
+          path: |
+            Sudoaptku-v*.zip
+            Sudoaptku-v*.tar.gz
+            android-unsigned.apk
