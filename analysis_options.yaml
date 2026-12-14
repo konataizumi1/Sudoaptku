@@ -1,0 +1,15 @@
+include: package:flutter_lints/flutter.yaml
+analyzer:
+  exclude:
+    - .tools/**
+    - build/**
+    - graphify-out/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - linux/**
+linter:
+  rules:
+    avoid_print: false
+    curly_braces_in_flow_control_structures: false
