@@ -45,7 +45,8 @@ class _AppState extends State<Sudoaptku> {
   Widget build(BuildContext context) => MaterialApp(
     title: 'Sudoaptku',
     debugShowCheckedModeBanner: false,
-    theme: appearance(widget.session.prefs.dark),
+    themeAnimationDuration: Duration.zero,
+    theme: appearance(widget.session.prefs.palette),
     home: Play(widget, () => setState(() {})),
   );
 }
@@ -463,9 +464,9 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
                                             fontWeight: FontWeight.w600,
                                             color: g.mistakes == 0
                                                 ? null
-                                                : prefs.dark
-                                                ? const Color(0xffff9191)
-                                                : const Color(0xffa00010),
+                                                : Theme.of(
+                                                    context,
+                                                  ).colorScheme.error,
                                           ),
                                         ),
                                     ],

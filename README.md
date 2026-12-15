@@ -4,6 +4,12 @@ A quiet, offline Sudoku game for people who like difficult puzzles. Play **Class
 
 [Download the latest builds](https://github.com/konataizumi1/Sudoaptku/releases) · [Build from source](BUILD.md) · [Development status](PROGRESS.md)
 
+## Themes
+
+Open **Settings → Themes** to choose Original, Dark, Lavender, Pastel pink, Sage green, Ocean blue, Warm paper, Midnight blue or Rose. Select **Background** or **Accent** to use a swatch, drag on the wheel, adjust brightness or enter six hexadecimal digits. The preview shows the board and number keys. Low-contrast accents are adjusted for readability.
+
+**Save** applies both colors locally. Close with **×** to discard changes. **Reset** previews the original light monochrome palette. Save to confirm.
+
 ## Play
 
 Choose **New game**, a mode and a difficulty from Easy through Expert. In Killer, the digits inside a dashed cage add up to its corner number and cannot repeat. **Sums** shows the remaining combinations for the selected cage.
@@ -31,7 +37,7 @@ Progress, history, time and statistics stay on the device. Starting a new puzzle
 
 ## Development
 
-The v0.1 pre-release starts with 128 puzzles generated locally from seeds, 16 per mode and difficulty. All are independently verified and reproducible. The offline generator keeps creating new puzzles in every category. It replenishes the reserve only when fewer than two unused puzzles remain, or three on Expert. Every accepted puzzle has one solution and a complete supported logical solving path. Difficulty is an estimate based on that path. Experienced-player calibration is ongoing.
+The v0.2 pre-release starts with 128 puzzles generated locally from seeds, 16 per mode and difficulty. All are independently verified and reproducible. The offline generator keeps creating new puzzles in every category. It replenishes the reserve only when fewer than two unused puzzles remain, or three on Expert. Every accepted puzzle has one solution and a complete supported logical solving path. Difficulty is an estimate based on that path. Experienced-player calibration is ongoing.
 
 Use Flutter 3.50.3. Run `flutter pub get`, then `flutter run -d windows`, `flutter run -d linux`, or `flutter run` with a connected phone. See [testing](TESTING.md), [architecture](ARCHITECTURE.md) and [changes](CHANGELOG.md).
 

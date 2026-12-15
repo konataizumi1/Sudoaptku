@@ -2,6 +2,10 @@
 
 ## Current state
 
+v0.2 (0.2.0+3) adds Settings → Themes, independent RGB preferences and a live sample using the board painter. Local Dart analysis and all seven gameplay tests passed. No changes to the engine, reserve, application ID or signing configuration.
+
+## v0.1 baseline
+
 v0.1 (0.1.0+2) is the initial playable pre-release. Public development uses [konataizumi1/Sudoaptku](https://github.com/konataizumi1/Sudoaptku) on main. Keep the existing application ID and Android signing identity. No project license has been selected.
 
 Classic and Killer support four logical difficulty grades. The app includes 128 procedurally generated and independently verified puzzles. The library is a starting cache. Ongoing generation uses native isolates or a web worker, rejects ungraded and non-unique boards and persists a small reserve. The independent solver, benchmark methodology, all eight distributions and reproducible commands are in [TESTING.md](TESTING.md).

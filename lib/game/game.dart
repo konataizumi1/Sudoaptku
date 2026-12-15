@@ -10,9 +10,13 @@ class Preferences {
       check = true,
       cleanup = true,
       viewer = true;
+  (int, int)? colors;
+  (int, int) get palette =>
+      colors ?? (dark ? (0x191919, 0xf6f6f6) : (0xffffff, 0x171717));
   int limit = 3;
   Json encode() => {
     'dark': dark,
+    if (colors != null) 'colors': [palette.$1, palette.$2],
     'highlight': highlight,
     'matching': matching,
     'conflicts': conflicts,
@@ -25,6 +29,12 @@ class Preferences {
   Preferences();
   Preferences.decode(Json j) {
     dark = j['dark'];
+    if (j['colors'] case [
+      int bg,
+      int accent,
+    ] when bg >= 0 && bg <= 0xffffff && accent >= 0 && accent <= 0xffffff) {
+      colors = (bg, accent);
+    }
     highlight = j['highlight'];
     matching = j['matching'];
     conflicts = j['conflicts'];

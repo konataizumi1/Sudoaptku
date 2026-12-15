@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'theme.dart';
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import '../game/game.dart';
@@ -11,7 +12,7 @@ class Board extends StatelessWidget {
   const Board(this.game, this.prefs, this.select, {super.key});
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, bounds) {
         final side = bounds.maxWidth;
@@ -27,7 +28,7 @@ class Board extends StatelessWidget {
           child: RepaintBoundary(
             child: CustomPaint(
               size: Size.square(side),
-              painter: _Grid(game, prefs, dark, select),
+              painter: _Grid(game, prefs, scheme, select),
             ),
           ),
         );
@@ -39,14 +40,18 @@ class Board extends StatelessWidget {
 class _Grid extends CustomPainter {
   final Game g;
   final Preferences prefs;
-  final bool dark;
+  final ColorScheme scheme;
+  final int span;
   final ValueChanged<int> select;
-  _Grid(this.g, this.prefs, this.dark, this.select);
-  Color gray(int n) => Color.fromARGB(255, n, n, n);
+  _Grid(this.g, this.prefs, this.scheme, this.select, {this.span = 9});
+
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width / 9;
-    final fg = gray(dark ? 248 : 20), bg = gray(dark ? 25 : 255);
+    final w = size.width / span;
+    final fg = scheme.onSurface, bg = scheme.surface;
+    final peer = Color.lerp(bg, scheme.primary, .09)!;
+    final matching = Color.lerp(bg, scheme.primary, .27)!;
+    final thin = readable(Color.lerp(bg, fg, .46)!, bg, 3);
     final selected = g.selected;
     final selectedDigit = g.values[selected];
     final issues = prefs.conflicts ? g.conflicts : <int>{};
@@ -76,6 +81,7 @@ class _Grid extends CustomPainter {
     }
 
     for (final i in cells) {
+      if (i % 9 >= span || i ~/ 9 >= span) continue;
       final r = Rect.fromLTWH(i % 9 * w, i ~/ 9 * w, w, w);
       final d = g.values[i];
       final clue = g.puzzle.clues[i] != 0;
@@ -83,23 +89,27 @@ class _Grid extends CustomPainter {
       final match = prefs.matching && d != 0 && d == selectedDigit;
       final related = prefs.highlight && peers[selected].contains(i);
       final cage = g.puzzle.at[i];
-      final ink = active ? bg : fg;
+
       final wrong = g.incorrect(i, prefs);
       final flagged = wrong || issues.contains(i);
-      final red = dark != active
-          ? const Color(0xffff9191)
-          : const Color(0xffa00010);
+
       final fill = active
-          ? fg
+          ? scheme.primary
           : match && !flagged
-          ? gray(dark ? 100 : 191)
+          ? matching
           : related
-          ? gray(dark ? 53 : 236)
+          ? peer
           : bg;
+      final ink = active
+          ? scheme.onPrimary
+          : fill == bg
+          ? fg
+          : readable(fg, fill);
+      final red = flagged ? mistake(fill) : scheme.error;
       canvas.drawRect(r, brush..color = fill);
       if (cage != null) {
         final line = Paint()
-          ..color = active ? bg : gray(dark ? 194 : 79)
+          ..color = ink
           ..strokeWidth = max(.9, w * .018);
         final edge = r.deflate(w * .075);
         void dash(Offset a, Offset b) {
@@ -140,7 +150,9 @@ class _Grid extends CustomPainter {
         }
       }
       if (d != 0) {
-        final digitColor = clue || active ? ink : gray(dark ? 212 : 78);
+        final digitColor = clue || active
+            ? ink
+            : readable(Color.lerp(ink, fill, .23)!, fill);
         text(
           '$d',
           r.center + Offset(0, cage == null ? 0 : w * .065),
@@ -190,16 +202,16 @@ class _Grid extends CustomPainter {
         );
       }
     }
-    for (int i = 0; i <= 9; i++) {
+    for (int i = 0; i <= span; i++) {
       final thick = i % 3 == 0;
-      final stroke = i == 0 || i == 9
+      final stroke = i == 0 || i == span
           ? 3.0
           : thick
           ? 2.1
           : 0.8;
       final x = (i * w).clamp(stroke / 2, size.width - stroke / 2);
       final pen = Paint()
-        ..color = thick ? fg : gray(dark ? 132 : 149)
+        ..color = thick ? fg : thin
         ..strokeWidth = stroke;
       canvas.drawLine(Offset(0, x), Offset(size.width, x), pen);
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), pen);
@@ -208,7 +220,8 @@ class _Grid extends CustomPainter {
 
   @override
   SemanticsBuilderCallback get semanticsBuilder => (size) {
-    final w = size.width / 9;
+    if (span != 9) return [];
+    final w = size.width / span;
     return [
       for (final i in cells)
         CustomPainterSemantics(
@@ -226,4 +239,83 @@ class _Grid extends CustomPainter {
   };
   @override
   bool shouldRepaint(_Grid oldDelegate) => true;
+}
+
+// Paint one box using the same digit, note and cage geometry as a live game.
+class ThemeSample extends StatelessWidget {
+  const ThemeSample({super.key});
+  static final sample = buildSample();
+  static Game buildSample() {
+    final answer = [
+      for (final i in cells) (i % 9 + i ~/ 9 * 3 + i ~/ 27) % 9 + 1,
+    ];
+    final cages = <Cage>[];
+    for (int i = 0; i < 81; i += 3) {
+      final group = [i, i + 1, i + 2];
+      cages.add(
+        Cage(group.map((n) => answer[n]).reduce((a, b) => a + b), group),
+      );
+    }
+    final game = Game(
+      Puzzle(
+        List.filled(81, 0)
+          ..[0] = 1
+          ..[20] = 9,
+        answer,
+        cages,
+        Level.easy,
+        0,
+      ),
+    );
+    game.selected = 10;
+    game.values[10] = 5;
+    game.values[2] = 3;
+    game.notes[19] = bit(6) | bit(8);
+    return game;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ColoredBox(
+      color: scheme.surface,
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CustomPaint(
+                size: const Size.square(144),
+                painter: _Grid(sample, Preferences(), scheme, (_) {}, span: 3),
+              ),
+              const SizedBox(width: 12),
+              for (int n = 1; n <= 3; n++)
+                Container(
+                  width: 40,
+                  height: 54,
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.symmetric(horizontal: 2),
+                  decoration: BoxDecoration(
+                    color: scheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  child: Text(
+                    '$n',
+                    style: TextStyle(
+                      fontSize: 26,
+                      color: readable(
+                        scheme.onSurface,
+                        scheme.surfaceContainerHighest,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

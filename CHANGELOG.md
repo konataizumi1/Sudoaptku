@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2 · 2026-12-15 · Pre-release
+
+- Choose from nine palettes or set independent background and accent colors with swatches, an HSV wheel, brightness and hex input.
+- Preview a sample box with clues, entries, pencil marks, cage totals and number keys. Save, cancel or reset without changing the puzzle.
+- Adapt ink, selection, grid and error colors to the chosen palette. Preserve v0.1 light and dark preferences and game history.
+
 ## v0.1 · 2026-12-15 · Pre-release
 
 - Play Classic or Killer Sudoku at four difficulty levels, with 128 locally generated starting puzzles and a persistent reserve that refills offline.

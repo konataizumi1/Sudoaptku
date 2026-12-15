@@ -25,7 +25,7 @@ try {
     & $signer.FullName verify --print-certs $apk
     if ($LASTEXITCODE) { throw 'APK verification failed' }
     New-Item -ItemType Directory -Force dist | Out-Null
-    Copy-Item $apk dist/Sudoaptku-v0.1-android.apk
+    Copy-Item $apk dist/Sudoaptku-v0.2-android.apk
 } finally {
     Remove-Item Env:SUDOAPTKU_PASSWORD -ErrorAction SilentlyContinue
 }

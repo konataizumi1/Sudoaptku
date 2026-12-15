@@ -7,18 +7,63 @@ extension Display on Enum {
 
 String description(Puzzle p) => '${p.mode.title}  ·  ${p.level.title}';
 
-ThemeData appearance(bool dark) {
-  final ink = dark ? const Color(0xfff6f6f6) : const Color(0xff171717);
-  final bg = dark ? const Color(0xff191919) : Colors.white;
-  final tone = dark ? const Color(0xff333333) : const Color(0xffefefef);
+const palettes = {
+  'Original': (0xffffff, 0x171717),
+  'Dark': (0x191919, 0xf6f6f6),
+  'Lavender': (0xf3effa, 0x654e92),
+  'Pastel pink': (0xffeff3, 0x994964),
+  'Sage green': (0xeff4eb, 0x406549),
+  'Ocean blue': (0xeaf5fa, 0x216181),
+  'Warm paper': (0xf9f1df, 0x795437),
+  'Midnight blue': (0x101d32, 0x91c3ee),
+  'Rose': (0x301f29, 0xf2a5b1),
+};
+Color rgb(int value) => Color(0xff000000 | value);
+double contrast(Color a, Color b) {
+  final ratio = (a.computeLuminance() + .05) / (b.computeLuminance() + .05);
+  return ratio < 1 ? 1 / ratio : ratio;
+}
+
+Color foreground(Color fill) =>
+    fill.computeLuminance() > .179 ? Colors.black : Colors.white;
+
+Color readable(Color wanted, Color fill, [double minimum = 4.5]) {
+  final end = foreground(fill);
+  for (int i = 0; i < 20; i++) {
+    final candidate = Color.lerp(wanted, end, i / 20)!;
+    if (contrast(candidate, fill) >= minimum) return candidate;
+  }
+  return end;
+}
+
+Color mistake(Color fill) => readable(
+  foreground(fill) == Colors.white
+      ? const Color(0xffff9191)
+      : const Color(0xffa00010),
+  fill,
+  3.2,
+);
+
+ThemeData appearance((int, int) palette) {
+  final bg = rgb(palette.$1), accent = rgb(palette.$2);
+  final dark = foreground(bg) == Colors.white;
+  final ink = readable(
+    dark ? const Color(0xfff6f6f6) : const Color(0xff171717),
+    bg,
+  );
+  final primary = readable(accent, bg);
+  final tone = Color.lerp(bg, primary, dark ? .12 : .07)!;
   final scheme =
       ColorScheme.fromSeed(
         seedColor: ink,
         brightness: dark ? Brightness.dark : Brightness.light,
         dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
       ).copyWith(
-        primary: ink,
-        onPrimary: bg,
+        primary: primary,
+        secondary: primary,
+        error: mistake(bg),
+        onSurfaceVariant: ink,
+        onPrimary: readable(bg, primary),
         surface: bg,
         onSurface: ink,
         surfaceContainerHighest: tone,

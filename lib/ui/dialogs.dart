@@ -3,6 +3,7 @@ import '../engine/model.dart';
 import '../game/game.dart';
 import '../game/session.dart';
 import 'theme.dart';
+import 'themes.dart';
 
 Future<(Mode, Level)?> chooseGame(BuildContext context, Game g) {
   var mode = g.puzzle.mode;
@@ -86,7 +87,24 @@ Future<void> settings(BuildContext context, Session s, VoidCallback change) {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                toggle('Dark theme', p.dark, (v) => p.dark = v),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Themes'),
+                  subtitle: Text(paletteName(p.palette)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () async {
+                    final result = await Navigator.push<(int, int)>(
+                      ctx,
+                      MaterialPageRoute(builder: (_) => Themes(p.palette)),
+                    );
+                    if (result == null || !ctx.mounted) return;
+                    refresh(() {
+                      p.colors = result;
+                      p.dark = appearance(result).brightness == Brightness.dark;
+                    });
+                    change();
+                  },
+                ),
                 toggle('Highlight peers', p.highlight, (v) => p.highlight = v),
                 toggle('Matching numbers', p.matching, (v) => p.matching = v),
                 toggle('Mark conflicts', p.conflicts, (v) => p.conflicts = v),

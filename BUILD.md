@@ -1,6 +1,6 @@
 # Building Sudoaptku
 
-Flutter 3.50.3 stable includes Dart 3.14.3. The app version is 0.1.0+2 for tag v0.1. The repository excludes local SDKs, build folders, IDE state and signing files.
+Flutter 3.50.3 stable includes Dart 3.14.3. The app version is 0.2.0+3 for tag v0.2. The repository excludes local SDKs, build folders, IDE state and signing files.
 
 ## Windows development
 
@@ -21,7 +21,7 @@ The desktop script creates plugin directory junctions on Windows hosts without D
 
 Use JDK 21, Android SDK with platform 36, platform tools, accepted applicable SDK licenses and the Gradle wrapper. Use `flutter devices` and `flutter run -d DEVICE_ID` for development on a device without the release install. Debug and release signing identities differ.
 
-Run `.\tool\android.ps1` on the signing machine after the setup above. It verifies and copies the signed APK to `dist/Sudoaptku-v0.1-android.apk`. Install via `adb install -r dist/Sudoaptku-v0.1-android.apk`. The release certificate SHA-256 is `345cd69b853bab59af263f5f1294e40602bf4a0a92b0ad22fa56cc0b9ca74670`.
+Run `.\tool\android.ps1` on the signing machine after the setup above. It verifies and copies the signed APK to `dist/Sudoaptku-v0.2-android.apk`. Install via `adb install -r dist/Sudoaptku-v0.2-android.apk`. The release certificate SHA-256 is `345cd69b853bab59af263f5f1294e40602bf4a0a92b0ad22fa56cc0b9ca74670`.
 
 Keep the original PKCS#12 key under `~/.android/sudoaptku/`. The password file is protected by Windows DPAPI for the signing user. Back up the key and its password separately in secure storage before migrating machines. Copying the DPAPI file alone is insufficient. Never regenerate the production identity. The script's Initialize switch is only for establishing a new identity. Other signing environments use SUDOAPTKU_STORE and SUDOAPTKU_PASSWORD supplied privately. CI builds unsigned Android packages solely for compilation checks.
 

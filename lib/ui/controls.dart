@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../game/game.dart';
+import 'theme.dart';
 
 class Controls extends StatelessWidget {
   final Game game;
@@ -94,6 +95,10 @@ class Controls extends StatelessWidget {
                         Text(
                           '$d',
                           style: TextStyle(
+                            color: readable(
+                              scheme.onSurface,
+                              scheme.surfaceContainerHighest,
+                            ),
                             fontSize: wide ? 34 : 28,
                             height: 1.15,
                             fontWeight: FontWeight.w500,
@@ -101,7 +106,14 @@ class Controls extends StatelessWidget {
                         ),
                         Text(
                           '$n',
-                          style: const TextStyle(fontSize: 12, height: 1.3),
+                          style: TextStyle(
+                            color: readable(
+                              scheme.onSurface,
+                              scheme.surfaceContainerHighest,
+                            ),
+                            fontSize: 12,
+                            height: 1.3,
+                          ),
                         ),
                       ],
                     ),
