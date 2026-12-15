@@ -92,7 +92,7 @@ Future<void> settings(BuildContext context, Session s, VoidCallback change) {
                 toggle('Mark conflicts', p.conflicts, (v) => p.conflicts = v),
                 toggle('Remove used notes', p.cleanup, (v) => p.cleanup = v),
                 toggle('Cage combinations', p.viewer, (v) => p.viewer = v),
-                toggle('Check mistakes', p.check, (v) => p.check = v),
+                toggle('Check against solution', p.check, (v) => p.check = v),
                 if (p.check)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -103,7 +103,7 @@ Future<void> settings(BuildContext context, Session s, VoidCallback change) {
                         for (final n in [0, 3, 5, 10])
                           DropdownMenuItem(
                             value: n,
-                            child: Text(n == 0 ? 'Off' : '$n'),
+                            child: Text(n == 0 ? 'Unlimited' : '$n'),
                           ),
                       ],
                       onChanged: (v) {

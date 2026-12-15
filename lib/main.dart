@@ -282,6 +282,9 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
     if (mounted) update();
   }
 
+  String get mistakeCount =>
+      prefs.limit == 0 ? '${g.mistakes}' : '${g.mistakes}/${prefs.limit}';
+
   Widget finished() {
     final paused = g.paused && !g.failed(prefs);
     return Center(
@@ -294,7 +297,7 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
                   ? 'Paused'
                   : g.complete
                   ? 'Puzzle solved'
-                  : 'Mistake limit reached',
+                  : 'Game over',
               style: Theme.of(context).textTheme.headlineMedium,
               textAlign: TextAlign.center,
             ),
@@ -302,7 +305,7 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
             Text(description(g.puzzle)),
             const SizedBox(height: 10),
             Text(
-              '${elapsed(g.seconds)}${prefs.check ? '  ·  ${g.mistakes} mistakes' : ''}',
+              '${elapsed(g.seconds)}${prefs.check ? '  ·  $mistakeCount mistakes' : ''}',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 26),
@@ -451,8 +454,16 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
                               ),
                               if (prefs.check)
                                 Text(
-                                  '  ${g.mistakes}${prefs.limit == 0 ? '' : '/${prefs.limit}'} errors   ',
-                                  style: const TextStyle(fontSize: 12),
+                                  '  $mistakeCount mistakes  ',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: g.mistakes == 0
+                                        ? null
+                                        : prefs.dark
+                                        ? const Color(0xffff9191)
+                                        : const Color(0xffa00010),
+                                  ),
                                 ),
                               Text(
                                 elapsed(g.seconds),

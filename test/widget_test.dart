@@ -55,6 +55,24 @@ void main() {
       expect(find.text('Expert'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
+      expect(find.textContaining('0/3'), findsOneWidget);
+      await tester.tap(find.text('Notes'));
+      await tester.pump();
+      final wrong = puzzle.solution[s.game!.selected] % 9 + 1;
+      for (int n = 1; n <= 3; n++) {
+        await tester.sendKeyEvent(
+          LogicalKeyboardKey.digit3,
+          character: '$wrong',
+        );
+        await tester.pump();
+        expect(find.textContaining('$n/3'), findsOneWidget);
+        if (n < 3) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+          await tester.pump();
+        }
+      }
+      expect(find.text('Game over'), findsOneWidget);
+      expect(find.text('Restart'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }

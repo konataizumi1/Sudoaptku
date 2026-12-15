@@ -7,16 +7,17 @@ class Preferences {
       highlight = true,
       matching = true,
       conflicts = true,
-      check = false,
+      check = true,
       cleanup = true,
       viewer = true;
-  int limit = 0;
+  int limit = 3;
   Json encode() => {
     'dark': dark,
     'highlight': highlight,
     'matching': matching,
     'conflicts': conflicts,
     'check': check,
+    'checkingVersion': 1,
     'cleanup': cleanup,
     'viewer': viewer,
     'limit': limit,
@@ -31,6 +32,11 @@ class Preferences {
     cleanup = j['cleanup'];
     viewer = j['viewer'];
     limit = j['limit'];
+    // Upgrade the pre-release defaults once. Later opt-outs stay disabled.
+    if (!j.containsKey('checkingVersion') && !check && limit == 0) {
+      check = true;
+      limit = 3;
+    }
     require([0, 3, 5, 10].contains(limit));
   }
 }
@@ -70,6 +76,8 @@ class Game {
   List<int> get values => position.values;
   List<int> get notes => position.notes;
   bool get complete => cells.every((i) => values[i] == puzzle.solution[i]);
+  bool incorrect(int i, Preferences prefs) =>
+      prefs.check && values[i] != 0 && values[i] != puzzle.solution[i];
   bool failed(Preferences prefs) =>
       prefs.check && prefs.limit > 0 && mistakes >= prefs.limit && !complete;
   void _save() {
@@ -111,7 +119,7 @@ class Game {
     values[i] = d;
     notes[i] = 0;
     if (d == 0) return;
-    if (prefs.check && d != puzzle.solution[i]) mistakes++;
+    if (incorrect(i, prefs)) mistakes++;
     if (prefs.cleanup) {
       for (final p in peers[i]) {
         notes[p] &= ~bit(d);

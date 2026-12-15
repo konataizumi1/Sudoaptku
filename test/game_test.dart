@@ -8,6 +8,47 @@ import 'package:sudoaptku/engine/logic.dart';
 void main() {
   for (final mode in Mode.values) {
     final p = generate(mode, Level.easy, 42, attempts: 100)!;
+    test('$mode checks non-conflicting mistakes and respects opt-out', () {
+      final s = Session()..start(p);
+      final g = s.game!;
+      expect(s.prefs.limit, 3);
+      final (i, d) =
+          ([
+            for (final cell in cells)
+              if (p.clues[cell] == 0)
+                for (final digit in digits[full])
+                  if (digit != p.solution[cell]) (cell, digit),
+          ]).firstWhere((entry) {
+            g.values[entry.$1] = entry.$2;
+            final valid = g.conflicts.isEmpty;
+            g.values[entry.$1] = 0;
+            return valid;
+          });
+      g.selected = i;
+      g.pencil = true;
+      g.enter(d, s.prefs);
+      expect(g.mistakes, 0);
+      g.pencil = false;
+      g.enter(d, s.prefs);
+      g.enter(d, s.prefs);
+      expect(g.incorrect(i, s.prefs), true);
+      expect(g.conflicts, isEmpty);
+      g.enter(0, s.prefs);
+      expect(g.mistakes, 1);
+      s.prefs.check = false;
+      g.enter(d, s.prefs);
+      expect(g.incorrect(i, s.prefs), false);
+      expect(g.mistakes, 1);
+      expect(Session.load(s.save()).prefs.check, false);
+      s.prefs.limit = 0;
+      s.prefs.check = true;
+      for (int n = 0; n < 3; n++) {
+        g.enter(0, s.prefs);
+        g.enter(d, s.prefs);
+      }
+      expect(g.failed(s.prefs), false);
+      expect(g.mistakes, 4);
+    });
     test('$mode undo, notes, automatic cleanup and restoration', () {
       final s = Session()..start(p);
       final g = s.game!;

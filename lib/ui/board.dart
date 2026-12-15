@@ -84,9 +84,14 @@ class _Grid extends CustomPainter {
       final related = prefs.highlight && peers[selected].contains(i);
       final cage = g.puzzle.at[i];
       final ink = active ? bg : fg;
+      final wrong = g.incorrect(i, prefs);
+      final flagged = wrong || issues.contains(i);
+      final red = dark != active
+          ? const Color(0xffff9191)
+          : const Color(0xffa00010);
       final fill = active
           ? fg
-          : match
+          : match && !flagged
           ? gray(dark ? 100 : 191)
           : related
           ? gray(dark ? 53 : 236)
@@ -140,7 +145,7 @@ class _Grid extends CustomPainter {
           '$d',
           r.center + Offset(0, cage == null ? 0 : w * .065),
           w * (cage == null ? 0.64 : .52),
-          digitColor,
+          !clue && flagged ? red : digitColor,
           clue ? FontWeight.w700 : FontWeight.w400,
         );
       } else {
@@ -169,19 +174,18 @@ class _Grid extends CustomPainter {
           );
         }
       }
-      if (issues.contains(i) ||
-          (prefs.check && d != 0 && d != g.puzzle.solution[i])) {
+      if (flagged) {
         final path = Path()
           ..moveTo(r.right - w * .28, r.top)
           ..lineTo(r.right, r.top)
           ..lineTo(r.right, r.top + w * .28)
           ..close();
-        canvas.drawPath(path, brush..color = ink);
+        canvas.drawPath(path, brush..color = red);
         canvas.drawLine(
           r.bottomLeft + Offset(w * .23, -w * .12),
           r.bottomRight - Offset(w * .23, w * .12),
           Paint()
-            ..color = ink
+            ..color = red
             ..strokeWidth = w * .055,
         );
       }
@@ -212,6 +216,7 @@ class _Grid extends CustomPainter {
           properties: SemanticsProperties(
             label:
                 '${g.location(i)}, ${g.values[i] == 0 ? 'empty' : g.values[i]}${g.puzzle.clues[i] != 0 ? ', given' : ''}${g.puzzle.at[i] == null ? '' : ', cage ${g.puzzle.at[i]!.target}'}${g.notes[i] == 0 ? '' : ', notes ${digits[g.notes[i]].join(' ')}'}',
+            hint: g.incorrect(i, prefs) ? 'Incorrect entry' : null,
             selected: i == g.selected,
             textDirection: TextDirection.ltr,
             onTap: () => select(i),
