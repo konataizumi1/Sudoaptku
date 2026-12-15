@@ -1,8 +1,8 @@
-# Sudoaptku · 2026-12-14
+# Sudoaptku · 2026-12-15
 
 ## Current state
 
-v0.1 (0.1.0+1) is the initial playable pre-release. Public development uses [konataizumi1/Sudoaptku](https://github.com/konataizumi1/Sudoaptku) on main. Keep the existing application ID and Android signing identity. No project license has been selected.
+v0.1 (0.1.0+2) is the initial playable pre-release. Public development uses [konataizumi1/Sudoaptku](https://github.com/konataizumi1/Sudoaptku) on main. Keep the existing application ID and Android signing identity. No project license has been selected.
 
 Classic and Killer support four logical difficulty grades. The app includes 128 procedurally generated and independently verified puzzles. The library is a starting cache. Ongoing generation uses native isolates or a web worker, rejects ungraded and non-unique boards and persists a small reserve. The independent solver, benchmark methodology, all eight distributions and reproducible commands are in [TESTING.md](TESTING.md).
 
@@ -10,13 +10,17 @@ Implemented controls include touch, keyboard, mouse, eraser, notes, automatic cl
 
 ## Verification and builds
 
+- Build 2 adds red error digits and non-color markers, immediate solution checks and a visible three-mistake counter. Pre-release saves using the old disabled and unlimited default switch once to the new defaults. Opt-outs saved with build 2 persist. A compact landscape overflow in the first test run was fixed by stacking the count under difficulty.
+- Build 1 was tested on Windows and the Fold. Build 2 uses GitHub Actions for compilation because local Windows Application Control also blocked Dart's AOT runtime. The same external Android key signs the CI-produced APK locally.
+- [Build 2 verification](https://github.com/konataizumi1/Sudoaptku/actions/runs/49480559635) at e69201b passed formatting, analysis, all 17 tests and Android, Windows, Linux, web and unsigned iOS compilation. The Android certificate matched build 1 and alignment passed. Edge verified saved notes, offline reload, worker generation, red errors, duplicate prevention and game over. Both desktop archives contain the expected runtimes and assets. Application Control blocked launching the unsigned Windows release here. Linux launch and build 2 device testing remain unverified. The four distributions and SHA256SUMS.txt are in dist/v0.1.
+
 - Flutter 3.50.3 stable, Dart 3.14.3, Java 21 and Android SDK on Windows 11. The local Flutter SDK is ignored in .tools. Gradle uses an isolated cache there. Microsoft C++ Build Tools 2022 and the Windows SDK were installed.
-- All 13 pure Dart tests passed locally. The independent stress run counted 2,000 accepted puzzles with zero failures and no budget skips. An additional 800-puzzle latency run informed the reserve sizes. The bank reproduction test checks every shipped entry against its seed.
-- Android release signing and package verification passed. The manifest contains only the app-scoped receiver permission. On a Galaxy Z Fold5 a pencil mark and elapsed time survived a force-stop and cold start. Undo restored the previous position. Updating to the final v0.1 APK with ADB preserved the puzzle, timer and redo history. The release key is external to Git. See [BUILD.md](BUILD.md).
+- The earlier 13 pure Dart tests passed locally. Build 2 passed all seven targeted gameplay tests locally. The independent stress run counted 2,000 accepted puzzles with zero failures and no budget skips. An additional 800-puzzle latency run informed the reserve sizes. The bank reproduction test checks every shipped entry against its seed.
+- Android release signing and package verification passed. The manifest contains only the app-scoped receiver permission. On a Galaxy Z Fold5 a pencil mark and elapsed time survived a force-stop and cold start. Undo restored the previous position. Updating to the build 1 APK with ADB preserved the puzzle, timer and redo history. The release key is external to Git. See [BUILD.md](BUILD.md).
 - Windows debug compiled and ran locally. Both game modes were inspected. Application Control blocks the native Flutter test runner and Windows release gen_snapshot on this host. Windows release builds run in GitHub Actions. Local Flutter browser tests timed out during initialization. Linux CI runs the widget suite.
 - A release web build passed the Edge offline smoke test including notes, reload, pause, generator worker and local-only resources. Additional browser checks finished Classic Expert and Killer Expert by keyboard with statistics saved. Simulating an exhausted bank offline filled all 18 slots, restored them on reload and left the seed cursor idle.
 - [Initial CI](https://github.com/konataizumi1/Sudoaptku/actions/runs/49370493529) built all targets, including unsigned Runner.app with Xcode on macOS. No signed IPA, macOS local build or physical iOS test. The next verification caught a 247-pixel board on a 568 × 320 screen. Reduced vertical margins fixed this without weakening the assertion. A later Windows CMake install failure was addressed by packaging MSVC libraries after compilation.
-- [Release verification](https://github.com/konataizumi1/Sudoaptku/actions/runs/49374614948/job/151956388750) passed formatting on 26 files, static analysis, all 15 tests, web compilation and offline packaging. The verification job reported no annotations.
+- [Build 1 verification](https://github.com/konataizumi1/Sudoaptku/actions/runs/49374614948/job/151956388750) passed formatting on 26 files, static analysis, all 15 tests, web compilation and offline packaging.
 
 ## Remaining work
 

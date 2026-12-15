@@ -1,6 +1,6 @@
 # Building Sudoaptku
 
-Flutter 3.50.3 stable includes Dart 3.14.3. The app version is 0.1.0+1 for tag v0.1. The repository excludes local SDKs, build folders, IDE state and signing files.
+Flutter 3.50.3 stable includes Dart 3.14.3. The app version is 0.1.0+2 for tag v0.1. The repository excludes local SDKs, build folders, IDE state and signing files.
 
 ## Windows development
 
@@ -27,7 +27,9 @@ Keep the original PKCS#12 key under `~/.android/sudoaptku/`. The password file i
 
 ## Linux and web
 
-On Ubuntu install clang, cmake, ninja-build, pkg-config, libgtk-3-dev and liblzma-dev. Run `flutter pub get`, then `flutter build linux --release`. Keep the entire `build/linux/x64/release/bundle` directory together. Run its `sudoaptku` executable.
+On Debian install Git, curl, unzip, xz-utils, zip and libglu1-mesa. Install the Linux Flutter 3.50.3 SDK in a user-writable directory and add its bin directory to PATH. Clone the repository, run `flutter doctor -v` and use `flutter run -d linux` after installing the dependencies below. Keep the signing key on the signing machine.
+
+On Debian or Ubuntu install clang, cmake, ninja-build, pkg-config, libgtk-3-dev and liblzma-dev. Run `flutter pub get`, then `flutter build linux --release`. Keep the entire `build/linux/x64/release/bundle` directory together. Run its `sudoaptku` executable.
 
 ```sh
 flutter build web --release --no-web-resources-cdn

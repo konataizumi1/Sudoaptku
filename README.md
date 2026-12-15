@@ -10,7 +10,7 @@ Choose **New game**, a mode and a difficulty from Easy through Expert. In Killer
 
 - Select a cell and tap a digit. The smaller number on each button counts remaining copies.
 - Toggle **Notes** for pencil marks. **Fill notes** in the game menu replaces them with valid candidates. Undo restores the previous marks.
-- Use Settings to switch themes, hide assistance or enable mistake checks. A marked corner and underline flag conflicts. Undo never refunds a counted mistake.
+- Wrong entries appear in red with an underline and corner marker. Three mistakes end the game. Undo and erase never refund mistakes. Notes are free. In Settings choose Unlimited or turn off **Check against solution**. **Mark conflicts** independently highlights rule violations.
 - On a keyboard use arrows, digits, Delete or Backspace, N for notes and P to pause. Ctrl or Command with Z undoes an edit. Add Shift to redo, or use Ctrl+Y.
 
 Progress, history, time and statistics stay on the device. Starting a new puzzle replaces the current one. Clearing application or browser data removes saves.

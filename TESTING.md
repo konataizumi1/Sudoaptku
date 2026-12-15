@@ -9,7 +9,7 @@ flutter analyze --no-pub
 flutter test --no-pub
 ```
 
-The Windows host used for v0.1 blocks flutter_tester.exe. The Linux CI job runs the complete Flutter suite. To run just the 13 pure Dart tests locally use `dart test test/engine_test.dart test/game_test.dart test/catalog_test.dart test/reserve_test.dart -r expanded`. The two widget tests exercise each mode over portrait, landscape, foldable, tablet and desktop sizes, keyboard input, undo, pause, resume and game selection. Keep the 568 × 320 case in particular.
+The Windows host used for v0.1 blocks flutter_tester.exe. The Linux CI job runs the complete Flutter suite. To run just the 15 pure Dart tests locally use `dart test test/engine_test.dart test/game_test.dart test/catalog_test.dart test/reserve_test.dart -r expanded`. The two widget tests exercise each mode over portrait, landscape, foldable, tablet and desktop sizes, keyboard input, undo, pause, resume and game selection. Keep the 568 × 320 case in particular.
 
 ## Generation latency and reserve sizing
 
