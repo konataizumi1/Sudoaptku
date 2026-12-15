@@ -443,28 +443,35 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
                                 child: FittedBox(
                                   alignment: Alignment.centerLeft,
                                   fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    description(g.puzzle),
-                                    style: const TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        description(g.puzzle),
+                                        style: const TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      if (prefs.check)
+                                        Text(
+                                          '$mistakeCount mistakes',
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600,
+                                            color: g.mistakes == 0
+                                                ? null
+                                                : prefs.dark
+                                                ? const Color(0xffff9191)
+                                                : const Color(0xffa00010),
+                                          ),
+                                        ),
+                                    ],
                                   ),
                                 ),
                               ),
-                              if (prefs.check)
-                                Text(
-                                  '  $mistakeCount mistakes  ',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: g.mistakes == 0
-                                        ? null
-                                        : prefs.dark
-                                        ? const Color(0xffff9191)
-                                        : const Color(0xffa00010),
-                                  ),
-                                ),
                               Text(
                                 elapsed(g.seconds),
                                 style: const TextStyle(
