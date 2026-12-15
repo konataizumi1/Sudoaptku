@@ -10,6 +10,8 @@ Open **Settings → Themes** to choose Original, Dark, Lavender, Pastel pink, Sa
 
 **Save** applies both colors locally. Close with **×** to discard changes. **Reset** previews the original light monochrome palette. Save to confirm.
 
+[View the Lavender theme editor](docs/themes.png)
+
 ## Play
 
 Choose **New game**, a mode and a difficulty from Easy through Expert. In Killer, the digits inside a dashed cage add up to its corner number and cannot repeat. **Sums** shows the remaining combinations for the selected cage.

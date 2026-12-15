@@ -4,6 +4,10 @@
 
 v0.2 (0.2.0+3) adds Settings → Themes, independent RGB preferences and a live sample using the board painter. Local Dart analysis and all seven gameplay tests passed. No changes to the engine, reserve, application ID or signing configuration.
 
+[CI on 2eafa68](https://github.com/konataizumi1/Sudoaptku/actions/runs/49618094280) passed formatting, analysis, 19 tests and all five builds including unsigned iOS. The [first run](https://github.com/konataizumi1/Sudoaptku/actions/runs/49616909148) supplied the verified web and desktop archives. Android SDK manager failed unpacking the NDK and the queued iOS job was cancelled on retry. The successful retry supplied the unsigned APK. After local signing, apksigner matched v0.1 and zipalign passed. ADB install -r upgraded build 2 to build 3 on the connected Fold. The dark Killer Expert game retained its selection and pencil mark. A wheel drag and custom background survived force-stop and cold launch. Dark was restored.
+
+Edge verified mouse selection and offline reload on Classic. Desktop runtime and asset lists were checked. No v0.2 native desktop launch, signed IPA or physical iOS test. Packages and SHA256SUMS.txt are in dist/v0.2.
+
 ## v0.1 baseline
 
 v0.1 (0.1.0+2) is the initial playable pre-release. Public development uses [konataizumi1/Sudoaptku](https://github.com/konataizumi1/Sudoaptku) on main. Keep the existing application ID and Android signing identity. No project license has been selected.
