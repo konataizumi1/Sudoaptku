@@ -6,7 +6,7 @@ A quiet, offline Sudoku game for people who like difficult puzzles. Play **Class
 
 ## Themes
 
-Open **Settings → Themes** to choose Original, Dark, Lavender, Pastel pink, Sage green, Ocean blue, Warm paper, Midnight blue or Rose. Select **Background** or **Accent** to use a swatch, drag on the wheel, adjust brightness or enter six hexadecimal digits. The preview shows the board and number keys. Low-contrast accents are adjusted for readability.
+Open **Settings → Themes** to choose Original, Dark, Lavender, Pastel pink, Sage green, Ocean blue, Warm paper, Midnight blue or Rose. Select **Background** or **Accent** to use a swatch, drag on the wheel, adjust brightness or enter six hexadecimal digits. The preview shows the board and number keys. The board uses your exact background and selection colors. Text, icons and secondary highlights adapt for contrast. A border marks low-contrast selections.
 
 **Save** applies both colors locally. Close with **×** to discard changes. **Reset** previews the original light monochrome palette. Save to confirm.
 

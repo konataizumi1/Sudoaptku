@@ -51,19 +51,23 @@ ThemeData appearance((int, int) palette) {
     dark ? const Color(0xfff6f6f6) : const Color(0xff171717),
     bg,
   );
-  final primary = readable(accent, bg);
-  final tone = Color.lerp(bg, primary, dark ? .12 : .07)!;
+  // Keep both user-selected fills exact. Only adapt ink and derived surfaces.
+  final accentInk = readable(accent, bg);
+  final edge = contrast(accent, bg) < 3
+      ? BorderSide(color: ink, width: 2)
+      : BorderSide.none;
+  final tone = Color.lerp(bg, accentInk, dark ? .12 : .07)!;
   final scheme =
       ColorScheme.fromSeed(
         seedColor: ink,
         brightness: dark ? Brightness.dark : Brightness.light,
         dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
       ).copyWith(
-        primary: primary,
-        secondary: primary,
+        primary: accent,
+        secondary: accentInk,
         error: mistake(bg),
         onSurfaceVariant: ink,
-        onPrimary: readable(bg, primary),
+        onPrimary: readable(bg, accent),
         surface: bg,
         onSurface: ink,
         surfaceContainerHighest: tone,
@@ -73,14 +77,42 @@ ThemeData appearance((int, int) palette) {
   return ThemeData(
     colorScheme: scheme,
     scaffoldBackgroundColor: bg,
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(foregroundColor: accentInk),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: accentInk,
+      thumbColor: accentInk,
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      floatingLabelStyle: TextStyle(color: accentInk),
+      focusedBorder: UnderlineInputBorder(
+        borderSide: BorderSide(color: accentInk, width: 2),
+      ),
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: accentInk,
+      selectionHandleColor: accentInk,
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: accentInk),
+    switchTheme: SwitchThemeData(
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (states) =>
+            states.contains(WidgetState.selected) && edge != BorderSide.none
+            ? ink
+            : null,
+      ),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        side: edge,
         shape: shape,
         minimumSize: const Size(0, 46),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
+        foregroundColor: accentInk,
         shape: shape,
         minimumSize: const Size(0, 46),
       ),

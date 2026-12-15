@@ -33,7 +33,12 @@ class Controls extends StatelessWidget {
       return Expanded(
         child: Material(
           color: active ? scheme.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(7),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(7),
+            side: active && contrast(scheme.primary, scheme.surface) < 3
+                ? BorderSide(color: scheme.onPrimary, width: 2)
+                : BorderSide.none,
+          ),
           child: InkWell(
             onTap: b.$3 ? () => action(b.$1) : null,
             borderRadius: BorderRadius.circular(7),
@@ -52,7 +57,7 @@ class Controls extends StatelessWidget {
                       Icon(
                         b.$2,
                         size: 24,
-                        color: active ? scheme.onPrimary : scheme.primary,
+                        color: active ? scheme.onPrimary : scheme.secondary,
                       ),
                       const SizedBox(height: 3),
                       Text(
@@ -60,7 +65,7 @@ class Controls extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
-                          color: active ? scheme.onPrimary : scheme.primary,
+                          color: active ? scheme.onPrimary : scheme.secondary,
                         ),
                       ),
                     ],

@@ -13,6 +13,8 @@ void main() {
     () {
       for (final pair in [
         ...palettes.values,
+        (0xffffff, 0xf632e0),
+        (0x191919, 0xf632e0),
         (0, 0),
         (0xffffff, 0xffffff),
         (0x777777, 0x777777),
@@ -20,12 +22,14 @@ void main() {
       ]) {
         final s = appearance(pair).colorScheme;
         expect(contrast(s.onSurface, s.surface), greaterThanOrEqualTo(4.5));
-        expect(contrast(s.primary, s.surface), greaterThanOrEqualTo(4.5));
+        expect(s.surface.toARGB32(), 0xff000000 | pair.$1);
+        expect(s.primary.toARGB32(), 0xff000000 | pair.$2);
+        expect(contrast(s.secondary, s.surface), greaterThanOrEqualTo(4.5));
         expect(contrast(s.onPrimary, s.primary), greaterThanOrEqualTo(4.5));
         for (final fill in [
           s.surface,
           s.primary,
-          Color.lerp(s.surface, s.primary, .09)!,
+          Color.lerp(s.surface, s.secondary, .09)!,
         ]) {
           final red = mistake(fill);
           expect(red.r, greaterThan(red.g));
@@ -89,21 +93,41 @@ void main() {
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
       isNot('FFFFFF'),
     );
-    await tester.enterText(find.byType(TextField), '#123456');
+    await tester.enterText(find.byType(TextField), '#FFFFFF');
     await tester.pumpAndSettle();
     expect(
       Theme.of(
         tester.element(find.byType(ThemeSample)),
       ).colorScheme.surface.toARGB32(),
-      0xff123456,
+      0xffffffff,
     );
     await tap(find.text('Accent'));
-    await tester.enterText(find.byType(TextField), 'ABCDEF');
+    await tester.enterText(find.byType(TextField), '#F632E0');
     await tester.pumpAndSettle();
+    void expectExactSelection(Type parent) {
+      final grid = find
+          .descendant(
+            of: find.byType(parent),
+            matching: find.byType(CustomPaint),
+          )
+          .first;
+      expect(
+        grid,
+        paints..something(
+          (method, args) =>
+              method == #drawRect &&
+              (args.last as Paint).color.toARGB32() == 0xfff632e0,
+        ),
+      );
+    }
+
+    expectExactSelection(ThemeSample);
     await tap(find.text('Save'));
+    await tap(find.text('Done'));
+    expectExactSelection(Board);
     expect(session.game, same(game));
     final restored = Session.load(session.save());
-    expect(restored.prefs.palette, (0x123456, 0xabcdef));
+    expect(restored.prefs.palette, (0xffffff, 0xf632e0));
     expect(restored.prefs.cleanup, isFalse);
     expect(restored.game!.position.encode(), before);
     expect(restored.game!.undoStack, isNotEmpty);

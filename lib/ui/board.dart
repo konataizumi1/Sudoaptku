@@ -49,8 +49,8 @@ class _Grid extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width / span;
     final fg = scheme.onSurface, bg = scheme.surface;
-    final peer = Color.lerp(bg, scheme.primary, .09)!;
-    final matching = Color.lerp(bg, scheme.primary, .27)!;
+    final peer = Color.lerp(bg, scheme.secondary, .09)!;
+    final matching = Color.lerp(bg, scheme.secondary, .27)!;
     final thin = readable(Color.lerp(bg, fg, .46)!, bg, 3);
     final selected = g.selected;
     final selectedDigit = g.values[selected];
@@ -107,6 +107,15 @@ class _Grid extends CustomPainter {
           : readable(fg, fill);
       final red = flagged ? mistake(fill) : scheme.error;
       canvas.drawRect(r, brush..color = fill);
+      if (active && contrast(fill, bg) < 3) {
+        canvas.drawRect(
+          r.deflate(w * .043),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = w * .05
+            ..color = ink,
+        );
+      }
       if (cage != null) {
         final line = Paint()
           ..color = ink
