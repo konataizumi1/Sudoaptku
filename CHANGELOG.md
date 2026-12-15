@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Preserve exact background and accent fills. Adapt foreground contrast independently and outline low-contrast selections.
+
 ## v0.2 · 2026-12-15 · Pre-release
 
 - Choose from nine palettes or set independent background and accent colors with swatches, an HSV wheel, brightness and hex input.

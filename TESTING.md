@@ -1,5 +1,7 @@
 # Verification
 
+For the accent regression, enter #F632E0 on #FFFFFF. The widget test checks both painters for that exact fill and verifies the restored pair. Test equal background and accent colors for visible selection borders.
+
 Run the following from the repository root with Flutter and Dart on PATH.
 
 ```sh
