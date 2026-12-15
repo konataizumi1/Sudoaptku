@@ -4,6 +4,8 @@
 
 v0.2.1 Bachi (0.2.1+4) separates slider and tab fills from text contrast, adapts warning hues and adds the Settings footer. The theme preview includes a mistake. No save format, engine, mistake counting or signing changes.
 
+[Bachi CI](https://github.com/konataizumi1/Sudoaptku/actions/runs/49632512911) at 6c0c26e passed formatting, analysis, all 20 tests and five builds including unsigned iOS. All 40 resting Edge color samples matched (see TESTING.md). The signed APK passed certificate and alignment checks. An ADB upgrade from build 3 to 4 preserved a custom theme and active Killer game. The phone's saved accent matched the swatch, preview, slider and selected game cell after upgrading. The version and codename appeared at the bottom of Settings. The desktop archives include the expected executables, runtimes and assets. Native desktop launch, signed IPA and physical iOS testing remain unverified. Files and SHA256SUMS.txt are in dist/v0.2.1.
+
 Earlier fix [bc9927f](https://github.com/konataizumi1/Sudoaptku/actions/runs/49625620196) separates primary fills from accessible foreground colors. CI formatting, analysis, Flutter tests and web packaging passed. Edge screenshot pixels measured #F632E0 in both preview and gameplay on #FFFFFF. No save format change.
 
 v0.2 (0.2.0+3) adds Settings → Themes, independent RGB preferences and a live sample using the board painter. Local Dart analysis and all seven gameplay tests passed. No changes to the engine, reserve, application ID or signing configuration.

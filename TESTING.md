@@ -2,6 +2,8 @@
 
 For the accent regression, enter #F632E0 on #FFFFFF. The widget test checks both painters for that exact fill and verifies the restored pair. Test equal background and accent colors for visible selection borders. Compare solid interior pixels of the preview, slider, active Notes control and game selection after saving. Check error markers on red and monochrome palettes and verify the version and codename under statistics.
 
+Bachi was sampled in Edge at 390 × 844 on white with #F632E0, #FF0000, #00E58A, #658391 and #D5B3AC. For each accent compare the swatch, preview selection, selected Accent tab, slider track and thumb, active switch, selected game cell and active Notes button. Move the pointer off controls and wait for interaction feedback to settle. All 40 interior RGB samples matched. Before the patch the slider showed #C528B3 for #F632E0. Material hover feedback temporarily changed the Notes surface to #EC30D7 and restored #F632E0 on pointer exit.
+
 Run the following from the repository root with Flutter and Dart on PATH.
 
 ```sh

@@ -10,7 +10,7 @@ Open **Settings → Themes** to choose Original, Dark, Lavender, Pastel pink, Sa
 
 **Save** applies both colors locally. Close with **×** to discard changes. **Reset** previews the original light monochrome palette. Save to confirm.
 
-[View the Lavender theme editor](docs/themes.png)
+[View the Bachi theme editor](docs/themes.png)
 
 ## Play
 
