@@ -1,6 +1,6 @@
 # Verification
 
-For the accent regression, enter #F632E0 on #FFFFFF. The widget test checks both painters for that exact fill and verifies the restored pair. Test equal background and accent colors for visible selection borders.
+For the accent regression, enter #F632E0 on #FFFFFF. The widget test checks both painters for that exact fill and verifies the restored pair. Test equal background and accent colors for visible selection borders. Compare solid interior pixels of the preview, slider, active Notes control and game selection after saving. Check error markers on red and monochrome palettes and verify the version and codename under statistics.
 
 Run the following from the repository root with Flutter and Dart on PATH.
 
@@ -56,7 +56,7 @@ A separate run with 80 independent checks took 87.326 seconds under concurrent i
 
 ## Manual and browser checks
 
-On Android install with `adb install -r dist/Sudoaptku-v0.1-android.apk`. Enter notes, close and relaunch the game, confirm the marks remain and undo them. Exercise a nonrectangular Killer cage, Sums, Note mode, automatic cleanup, mistake limits and dark mode. Compare folded and unfolded views. On desktop check mouse, arrows, numeric keypad, Delete, Backspace, N, P, Ctrl+Z and Ctrl+Shift+Z. Verify completion is recorded once after relaunch.
+On Android install with `adb install -r dist/Sudoaptku-v0.2.1-android.apk`. Enter notes, close and relaunch the game, confirm the marks remain and undo them. Exercise a nonrectangular Killer cage, Sums, Note mode, automatic cleanup, mistake limits and dark mode. Compare folded and unfolded views. On desktop check mouse, arrows, numeric keypad, Delete, Backspace, N, P, Ctrl+Z and Ctrl+Shift+Z. Verify completion is recorded once after relaunch.
 
 After packaging web as described in BUILD.md, use Edge and Node with playwright-core available. These are optional test dependencies only.
 

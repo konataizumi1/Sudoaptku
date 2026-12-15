@@ -105,7 +105,9 @@ class _Grid extends CustomPainter {
           : fill == bg
           ? fg
           : readable(fg, fill);
-      final red = flagged ? mistake(fill) : scheme.error;
+      final warning = flagged && fill != bg
+          ? mistake(fill, bg, scheme.primary)
+          : scheme.error;
       canvas.drawRect(r, brush..color = fill);
       if (active && contrast(fill, bg) < 3) {
         canvas.drawRect(
@@ -166,7 +168,7 @@ class _Grid extends CustomPainter {
           '$d',
           r.center + Offset(0, cage == null ? 0 : w * .065),
           w * (cage == null ? 0.64 : .52),
-          !clue && flagged ? red : digitColor,
+          !clue && flagged ? warning : digitColor,
           clue ? FontWeight.w700 : FontWeight.w400,
         );
       } else {
@@ -201,12 +203,12 @@ class _Grid extends CustomPainter {
           ..lineTo(r.right, r.top)
           ..lineTo(r.right, r.top + w * .28)
           ..close();
-        canvas.drawPath(path, brush..color = red);
+        canvas.drawPath(path, brush..color = warning);
         canvas.drawLine(
           r.bottomLeft + Offset(w * .23, -w * .12),
           r.bottomRight - Offset(w * .23, w * .12),
           Paint()
-            ..color = red
+            ..color = warning
             ..strokeWidth = w * .055,
         );
       }
@@ -279,6 +281,7 @@ class ThemeSample extends StatelessWidget {
     game.selected = 10;
     game.values[10] = 5;
     game.values[2] = 3;
+    game.values[11] = 7; // Deliberate error in the sample only.
     game.notes[19] = bit(6) | bit(8);
     return game;
   }

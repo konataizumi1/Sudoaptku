@@ -44,11 +44,17 @@ class _ThemesState extends State<Themes> {
     pair = accent ? (pair.$1, value) : (value, pair.$2);
     if (!typing) field.text = hex(value);
   });
-  Widget tab(bool editAccent) {
+  Widget tab(bool editAccent, ColorScheme scheme) {
     final color = rgb(editAccent ? pair.$2 : pair.$1);
     return ChoiceChip(
       label: Text(editAccent ? 'Accent' : 'Background'),
       selected: accent == editAccent,
+      selectedColor: scheme.primary,
+      labelStyle: TextStyle(
+        color: accent == editAccent
+            ? scheme.onPrimary
+            : Theme.of(context).colorScheme.onSurface,
+      ),
       showCheckmark: false,
       avatar: dot(color),
       onSelected: (_) => setState(() {
@@ -99,7 +105,10 @@ class _ThemesState extends State<Themes> {
         Wrap(
           spacing: 6,
           alignment: WrapAlignment.center,
-          children: [tab(false), tab(true)],
+          children: [
+            tab(false, theme.colorScheme),
+            tab(true, theme.colorScheme),
+          ],
         ),
         Wrap(
           alignment: WrapAlignment.center,
@@ -157,6 +166,13 @@ class _ThemesState extends State<Themes> {
             const Text('Brightness'),
             Expanded(
               child: Slider(
+                activeColor: theme.colorScheme.primary,
+                thumbColor: theme.colorScheme.primary,
+                inactiveColor: readable(
+                  Theme.of(context).colorScheme.surfaceContainerHighest,
+                  theme.colorScheme.primary,
+                  3,
+                ),
                 value: hsv.value,
                 onChanged: (v) => update(hsv.withValue(v)),
               ),

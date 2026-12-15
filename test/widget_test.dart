@@ -14,6 +14,7 @@ void main() {
     ) async {
       final puzzle = generate(mode, Level.easy, 42, attempts: 100)!;
       final s = Session()..start(puzzle);
+      s.prefs.colors = (0xffffff, 0xff0000);
       final lib = Library('[]')..puzzles.add(puzzle);
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(
@@ -67,6 +68,26 @@ void main() {
         await tester.pump();
         expect(find.textContaining('$n/3'), findsOneWidget);
         if (n < 3) {
+          final grid = find
+              .descendant(
+                of: find.byType(Board),
+                matching: find.byType(CustomPaint),
+              )
+              .first;
+          expect(
+            grid,
+            paints
+              ..something(
+                (method, args) =>
+                    method == #drawPath &&
+                    (args.last as Paint).color.b > (args.last as Paint).color.r,
+              )
+              ..something(
+                (method, args) =>
+                    method == #drawLine &&
+                    (args.last as Paint).color.b > (args.last as Paint).color.r,
+              ),
+          );
           await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
           await tester.pump();
         }

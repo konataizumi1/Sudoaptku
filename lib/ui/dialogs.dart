@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../engine/model.dart';
 import '../game/game.dart';
 import '../game/session.dart';
+import '../release.dart';
 import 'theme.dart';
 import 'themes.dart';
 
@@ -145,6 +146,14 @@ Future<void> settings(BuildContext context, Session s, VoidCallback change) {
                       '${entry.value}   ·   ${elapsed(s.best[entry.key]!)}',
                     ),
                   ),
+                const SizedBox(height: 20),
+                Text(releaseTitle, style: Theme.of(ctx).textTheme.bodySmall),
+                Text(
+                  releaseCodename,
+                  style: Theme.of(
+                    ctx,
+                  ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w400),
+                ),
               ],
             ),
           ),

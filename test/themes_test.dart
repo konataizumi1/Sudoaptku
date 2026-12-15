@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'package:sudoaptku/release.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sudoaptku/engine/generator.dart';
@@ -8,6 +10,13 @@ import 'package:sudoaptku/ui/board.dart';
 import 'package:sudoaptku/ui/theme.dart';
 
 void main() {
+  test('Settings version matches the packaged version', () {
+    expect(
+      File('pubspec.yaml').readAsLinesSync(),
+      contains(startsWith('version: $releaseVersion+')),
+    );
+    expect(releaseCodename, 'Bachi');
+  });
   test(
     'Preset and extreme colors keep digits, selections and errors legible',
     () {
@@ -15,6 +24,13 @@ void main() {
         ...palettes.values,
         (0xffffff, 0xf632e0),
         (0x191919, 0xf632e0),
+        (0xffffff, 0xff0000),
+        (0xffbbbb, 0x0000ff),
+        (0x0000ff, 0xff0000),
+        (0xffffff, 0x00ff00),
+        (0x101010, 0x00ff00),
+        (0xf9f8ee, 0x92a69a),
+        (0x010101, 0xfefefe),
         (0, 0),
         (0xffffff, 0xffffff),
         (0x777777, 0x777777),
@@ -31,9 +47,16 @@ void main() {
           s.primary,
           Color.lerp(s.surface, s.secondary, .09)!,
         ]) {
-          final red = mistake(fill);
-          expect(red.r, greaterThan(red.g));
-          expect(contrast(red, fill), greaterThanOrEqualTo(3.2));
+          final warning = mistake(fill, s.surface, s.primary);
+          if (pair == palettes['Original'] || pair == palettes['Dark']) {
+            expect(warning.r, greaterThan(warning.g));
+          }
+          if (pair.$2 == 0xff0000 || pair.$1 == 0xffbbbb) {
+            expect(HSVColor.fromColor(warning).hue, inInclusiveRange(48, 312));
+          }
+          expect(warning, isNot(s.primary));
+          expect(warning, isNot(s.onSurface));
+          expect(contrast(warning, fill), greaterThanOrEqualTo(3.5));
         }
       }
     },
@@ -67,6 +90,8 @@ void main() {
     }
 
     await tap(find.byTooltip('Settings'));
+    expect(find.text('Sudoaptku v0.2.1'), findsOneWidget);
+    expect(find.text('Bachi'), findsOneWidget);
     await tap(find.text('Themes'));
     for (final size in const [
       Size(320, 568),
@@ -122,6 +147,10 @@ void main() {
     }
 
     expectExactSelection(ThemeSample);
+    expect(
+      tester.widget<Slider>(find.byType(Slider)).activeColor?.toARGB32(),
+      0xfff632e0,
+    );
     await tap(find.text('Save'));
     await tap(find.text('Done'));
     expectExactSelection(Board);

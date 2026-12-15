@@ -36,13 +36,40 @@ Color readable(Color wanted, Color fill, [double minimum = 4.5]) {
   return end;
 }
 
-Color mistake(Color fill) => readable(
-  foreground(fill) == Colors.white
-      ? const Color(0xffff9191)
-      : const Color(0xffa00010),
-  fill,
-  3.2,
-);
+// Keep a single warning hue across the board, adapting its lightness
+// to the actual cell (including peer highlights and the selection).
+Color mistake(Color fill, Color background, Color accent) {
+  final colors = [HSVColor.fromColor(background), HSVColor.fromColor(accent)];
+  double separation(double hue) {
+    double nearest = 180;
+    for (final color in colors) {
+      if (color.saturation < .16 || color.value < .1) continue;
+      final distance = ((color.hue - hue + 540) % 360 - 180).abs();
+      if (distance < nearest) nearest = distance;
+    }
+    return nearest;
+  }
+
+  final lightInk = foreground(fill) == Colors.white;
+  if (separation(0) >= 48) {
+    return readable(
+      lightInk ? const Color(0xffff9191) : const Color(0xffa00010),
+      fill,
+      3.5,
+    );
+  }
+  const alternatives = [210.0, 165.0, 275.0, 55.0];
+  final hue = alternatives.reduce(
+    (a, b) => separation(a) >= separation(b) ? a : b,
+  );
+  final warning = HSVColor.fromAHSV(
+    1,
+    hue,
+    lightInk ? .61 : 1,
+    lightInk ? 1 : .68,
+  );
+  return readable(warning.toColor(), fill, 3.5);
+}
 
 ThemeData appearance((int, int) palette) {
   final bg = rgb(palette.$1), accent = rgb(palette.$2);
@@ -65,7 +92,7 @@ ThemeData appearance((int, int) palette) {
       ).copyWith(
         primary: accent,
         secondary: accentInk,
-        error: mistake(bg),
+        error: mistake(bg, bg, accent),
         onSurfaceVariant: ink,
         onPrimary: readable(bg, accent),
         surface: bg,
@@ -80,10 +107,7 @@ ThemeData appearance((int, int) palette) {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(foregroundColor: accentInk),
     ),
-    sliderTheme: SliderThemeData(
-      activeTrackColor: accentInk,
-      thumbColor: accentInk,
-    ),
+    sliderTheme: SliderThemeData(activeTrackColor: accent, thumbColor: accent),
     inputDecorationTheme: InputDecorationThemeData(
       floatingLabelStyle: TextStyle(color: accentInk),
       focusedBorder: UnderlineInputBorder(
@@ -94,8 +118,14 @@ ThemeData appearance((int, int) palette) {
       cursorColor: accentInk,
       selectionHandleColor: accentInk,
     ),
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: accentInk),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: accent,
+      circularTrackColor: ink,
+    ),
     switchTheme: SwitchThemeData(
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected) ? accent : null,
+      ),
       trackOutlineColor: WidgetStateProperty.resolveWith(
         (states) =>
             states.contains(WidgetState.selected) && edge != BorderSide.none
@@ -105,6 +135,9 @@ ThemeData appearance((int, int) palette) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundColor: accent,
+        foregroundColor: scheme.onPrimary,
+        surfaceTintColor: Colors.transparent,
         side: edge,
         shape: shape,
         minimumSize: const Size(0, 46),

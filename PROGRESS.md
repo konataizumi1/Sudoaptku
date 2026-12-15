@@ -2,7 +2,9 @@
 
 ## Current state
 
-Unreleased fix [bc9927f](https://github.com/konataizumi1/Sudoaptku/actions/runs/49625620196) separates primary fills from accessible foreground colors. CI formatting, analysis, Flutter tests and web packaging passed. Edge screenshot pixels measured #F632E0 in both preview and gameplay on #FFFFFF. No save format change.
+v0.2.1 Bachi (0.2.1+4) separates slider and tab fills from text contrast, adapts warning hues and adds the Settings footer. The theme preview includes a mistake. No save format, engine, mistake counting or signing changes.
+
+Earlier fix [bc9927f](https://github.com/konataizumi1/Sudoaptku/actions/runs/49625620196) separates primary fills from accessible foreground colors. CI formatting, analysis, Flutter tests and web packaging passed. Edge screenshot pixels measured #F632E0 in both preview and gameplay on #FFFFFF. No save format change.
 
 v0.2 (0.2.0+3) adds Settings → Themes, independent RGB preferences and a live sample using the board painter. Local Dart analysis and all seven gameplay tests passed. No changes to the engine, reserve, application ID or signing configuration.
 

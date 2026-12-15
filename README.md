@@ -18,7 +18,7 @@ Choose **New game**, a mode and a difficulty from Easy through Expert. In Killer
 
 - Select a cell and tap a digit. The smaller number on each button counts remaining copies.
 - Toggle **Notes** for pencil marks. **Fill notes** in the game menu replaces them with valid candidates. Undo restores the previous marks.
-- Wrong entries appear in red with an underline and corner marker. Three mistakes end the game. Undo and erase never refund mistakes. Notes are free. In Settings choose Unlimited or turn off **Check against solution**. **Mark conflicts** independently highlights rule violations.
+- Wrong entries have an underline and corner marker. Red is the default warning color. Themes close to red use a contrasting hue. Three mistakes end the game. Undo and erase never refund mistakes. Notes are free. In Settings choose Unlimited or turn off **Check against solution**. **Mark conflicts** independently highlights rule violations.
 - On a keyboard use arrows, digits, Delete or Backspace, N for notes and P to pause. Ctrl or Command with Z undoes an edit. Add Shift to redo, or use Ctrl+Y.
 
 Progress, history, time and statistics stay on the device. Starting a new puzzle replaces the current one. Clearing application or browser data removes saves.
@@ -39,7 +39,7 @@ Progress, history, time and statistics stay on the device. Starting a new puzzle
 
 ## Development
 
-The v0.2 pre-release starts with 128 puzzles generated locally from seeds, 16 per mode and difficulty. All are independently verified and reproducible. The offline generator keeps creating new puzzles in every category. It replenishes the reserve only when fewer than two unused puzzles remain, or three on Expert. Every accepted puzzle has one solution and a complete supported logical solving path. Difficulty is an estimate based on that path. Experienced-player calibration is ongoing.
+The v0.2.1 pre-release starts with 128 puzzles generated locally from seeds, 16 per mode and difficulty. All are independently verified and reproducible. The offline generator keeps creating new puzzles in every category. It replenishes the reserve only when fewer than two unused puzzles remain, or three on Expert. Every accepted puzzle has one solution and a complete supported logical solving path. Difficulty is an estimate based on that path. Experienced-player calibration is ongoing.
 
 Use Flutter 3.50.3. Run `flutter pub get`, then `flutter run -d windows`, `flutter run -d linux`, or `flutter run` with a connected phone. See [testing](TESTING.md), [architecture](ARCHITECTURE.md) and [changes](CHANGELOG.md).
 
