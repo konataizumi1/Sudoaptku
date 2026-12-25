@@ -1,5 +1,10 @@
 # Changelog
 
+## Web deployment after Bachi
+
+- Install from Safari with the Home Screen icon. Check offline readiness and export or restore local progress in web Settings.
+- Deploy verified builds to GitHub Pages. Existing downloadable releases are unchanged.
+
 ## v0.2.1 — Bachi · 2026-12-15 · Pre-release
 
 - Preserve exact background and accent fills. Adapt foreground contrast independently and outline low-contrast selections.

@@ -83,7 +83,7 @@ class _BackupsState extends State<_Backups> {
                   _statusLabel(),
                   const SizedBox(height: 8),
                   const Text(
-                    'On iPhone, use Safari → Share → Add to Home Screen. Open the icon while online and wait for “Ready offline” before disconnecting.',
+                    'In Safari on iPhone, tap Share, then Add to Home Screen. Open the icon online and wait for “Ready offline” before disconnecting.',
                   ),
                   const SizedBox(height: 12),
                   const Text(

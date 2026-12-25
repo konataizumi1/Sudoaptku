@@ -1,5 +1,15 @@
 # Verification
 
+## Installed web game
+
+With playwright-core available on NODE_PATH, set GAME_URL to https://konataizumi1.github.io/Sudoaptku/ and run `node tool/web_smoke.cjs`. Set BROWSER to webkit to repeat with a locally installed Playwright WebKit browser. Use a disposable profile. After Ready offline, the script disconnects before generating Classic and Killer, saves a note and reloads without network access.
+
+For a cold launch, quit the whole browser. Disable the network before reopening the same profile at the install URL. Check the note and undo stack. Test backup download, invalid file rejection, restore confirmation and a second offline reload. Across deployments, verify the new worker waits for existing game windows to close and that the new cache still reads the same saved game.
+
+On iPhone add the Safari page to the Home Screen, launch the icon online, wait for Ready offline under Settings and repeat after closing the app and enabling airplane mode. Check safe areas, orientation changes and saving a backup in Files. Desktop WebKit simulations do not cover the installed iOS container.
+
+## Game checks
+
 For the accent regression, enter #F632E0 on #FFFFFF. The widget test checks both painters for that exact fill and verifies the restored pair. Test equal background and accent colors for visible selection borders. Compare solid interior pixels of the preview, slider, active Notes control and game selection after saving. Check error markers on red and monochrome palettes and verify the version and codename under statistics.
 
 Bachi was sampled in Edge at 390 × 844 on white with #F632E0, #FF0000, #00E58A, #658391 and #D5B3AC. For each accent compare the swatch, preview selection, selected Accent tab, slider track and thumb, active switch, selected game cell and active Notes button. Move the pointer off controls and wait for interaction feedback to settle. All 40 interior RGB samples matched. Before the patch the slider showed #C528B3 for #F632E0. Material hover feedback temporarily changed the Notes surface to #EC30D7 and restored #F632E0 on pointer exit.

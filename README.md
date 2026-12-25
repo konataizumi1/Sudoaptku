@@ -2,7 +2,17 @@
 
 A quiet, offline Sudoku game for people who like difficult puzzles. Play **Classic** or **Killer** Sudoku with a shared Flutter interface on phones, tablets and desktops. No ads, accounts, analytics or subscriptions.
 
-[Download the latest builds](https://github.com/konataizumi1/Sudoaptku/releases) · [Build from source](BUILD.md) · [Development status](PROGRESS.md)
+[Play Sudoaptku](https://konataizumi1.github.io/Sudoaptku/) · [Download the latest builds](https://github.com/konataizumi1/Sudoaptku/releases) · [Build from source](BUILD.md) · [Development status](PROGRESS.md)
+
+## Install on iPhone
+
+1. Open [Sudoaptku](https://konataizumi1.github.io/Sudoaptku/) in Safari or scan the [QR code](docs/install.png).
+2. Tap **Share → Add to Home Screen**. Enable **Open as Web App** if offered and tap **Add**.
+3. Launch the new icon while connected. In **Settings → Offline play & backups**, wait for **Ready offline**. Start playing from the icon so your progress stays in the installed app.
+
+Once ready, you can close and reopen the game, start puzzles and save progress without a connection. Go online to receive updates. Close all game windows and reopen to use a downloaded update. Safari and the installed app may have separate saves.
+
+Choose **Download backup** to save a JSON copy to Files. To restore it, tap **Choose backup file**, select your copy and confirm replacement of your game, history, preferences and statistics. Keep a backup before removing the app, changing devices or clearing website data. The system can also reclaim browser storage. If offline data disappears, open the game online again.
 
 ## Themes
 
@@ -34,8 +44,8 @@ Progress, history, time and statistics stay on the device. Starting a new puzzle
 | Android | Open the signed APK from Releases. Install updates over the existing app to preserve progress. |
 | Windows x64 | Extract the whole ZIP, then run `sudoaptku.exe` beside its data folder and DLLs. |
 | Linux x64 | Extract the tarball and run `./sudoaptku` from the extracted directory. Requires a GTK 3 desktop. |
-| Web | Extract the web ZIP and serve the directory over localhost or HTTPS. After the first successful load and cache installation the game can reload offline. |
-| iOS | The macOS workflow compiles an unsigned device app. [Signing and device setup](BUILD.md#ios) require Xcode and Apple provisioning. No IPA is provided. |
+| Web | [Play online](https://konataizumi1.github.io/Sudoaptku/) or extract the web ZIP and serve the directory over localhost or HTTPS. After the first successful load and cache installation the game can reload offline. |
+| iOS | [Install from Safari](#install-on-iphone) without signing. For native development, the macOS workflow compiles an unsigned device app. [Signing and device setup](BUILD.md#ios) require Xcode and Apple provisioning. No IPA is provided. |
 
 ## Development
 

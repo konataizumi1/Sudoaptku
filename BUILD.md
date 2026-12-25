@@ -39,6 +39,12 @@ python -m http.server 8080 --bind 127.0.0.1 --directory build/web
 
 Open [localhost](http://127.0.0.1:8080/). The second step compiles the separate generator worker and creates the offline asset list. Serve the full folder at the origin root. A first successful load over localhost or HTTPS is required. Browser storage eviction may remove cached assets or progress. A plain Flutter development server uses the puzzle bank without the packaged worker.
 
+## GitHub Pages
+
+The live URL is [https://konataizumi1.github.io/Sudoaptku/](https://konataizumi1.github.io/Sudoaptku/). GitHub Pages serves static files from Actions. The deployment environment accepts main and version tags. Publish future releases with the complete web ZIP and SHA256SUMS.txt attached before publication. The Pages workflow verifies the downloaded archive, adjusts the base path in its staging copy, then deploys it. Keep the ZIP rooted at index.html.
+
+For a manual deployment use `gh workflow run pages.yml --ref main -f run_id=RUN_ID` with the Check and build push run for the current main commit after its verify job succeeds. No developer machine needs to remain online. A new web build replaces the cache when the last window using the previous version closes.
+
 ## iOS
 
 The macOS runner executes `flutter build ios --release --no-codesign` for a device architecture. An unsigned Runner.app cannot be sideloaded directly. On a Mac with Xcode, run `flutter pub get`, open `ios/Runner.xcworkspace`, set the Runner team and verify the bundle ID and signing profile. Pair and trust the iPhone, enable Developer Mode if required, and run from Xcode or `flutter run -d DEVICE_ID` for development.
