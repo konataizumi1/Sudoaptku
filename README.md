@@ -12,7 +12,7 @@ A quiet, offline Sudoku game for people who like difficult puzzles. Play **Class
 
 Once ready, you can close and reopen the game, start puzzles and save progress without a connection. Go online to receive updates. Close all game windows and reopen to use a downloaded update. Safari and the installed app may have separate saves.
 
-Choose **Download backup** to save a JSON copy to Files. To restore it, tap **Choose backup file**, select your copy and confirm replacement of your game, history, preferences and statistics. Keep a backup before removing the app, changing devices or clearing website data. The system can also reclaim browser storage. If offline data disappears, open the game online again.
+[See the offline status and backup controls](docs/offline.png). Choose **Download backup** to save a JSON copy to Files. To restore it, tap **Choose backup file**, select your copy and confirm replacement of your game, history, preferences and statistics. Keep a backup before removing the app, changing devices or clearing website data. The system can also reclaim browser storage. If offline data disappears, open the game online again.
 
 ## Themes
 

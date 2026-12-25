@@ -1,6 +1,12 @@
-# Sudoaptku · 2026-12-15
+# Sudoaptku · 2026-12-25
 
 ## Current state
+
+[The installable web game](https://konataizumi1.github.io/Sudoaptku/) is hosted on GitHub Pages with a [verified QR code](docs/install.png). The [deployment](https://github.com/konataizumi1/Sudoaptku/actions/runs/51845701711) uses the [checked build](https://github.com/konataizumi1/Sudoaptku/actions/runs/51845469330) at fc44335. All 20 tests, formatting and analysis passed. The first [web integration build](https://github.com/konataizumi1/Sudoaptku/actions/runs/51844681761) passed all five platforms including unsigned iOS. The follow-up fixes missing arrow glyphs in the web instructions and extends browser testing. No new release tag or replacement of Bachi downloads.
+
+Verified 32 cached files in WebKit. Edge and WebKit generated Classic and Killer puzzles with network access disabled, saved a note and reloaded offline. Edge also retained progress across a full browser restart and deployment, exported a backup, rejected invalid input and restored the original position, history and preferences offline. WebKit mobile emulation passed touch and rotation. No physical iPhone test or signed IPA. Storage persistence requests are best effort. Use Settings to download a backup before clearing data. See [testing](TESTING.md) and [deployment](BUILD.md#github-pages).
+
+## Bachi release
 
 v0.2.1 Bachi (0.2.1+4) separates slider and tab fills from text contrast, adapts warning hues and adds the Settings footer. The theme preview includes a mistake. No save format, engine, mistake counting or signing changes.
 
