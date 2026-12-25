@@ -1,7 +1,9 @@
 {
     "name": "Sudoaptku",
     "short_name": "Sudoaptku",
-    "start_url": ".",
+    "id": "./",
+    "scope": "./",
+    "start_url": "./",
     "display": "standalone",
     "background_color": "#181818",
     "theme_color": "#181818",

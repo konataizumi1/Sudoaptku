@@ -1,5 +1,5 @@
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(assets)));
+  event.waitUntil(caches.open(version).then(cache => cache.addAll(assets.map(path => new Request(path, {cache: 'reload'})))));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

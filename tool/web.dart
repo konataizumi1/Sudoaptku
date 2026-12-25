@@ -38,7 +38,7 @@ void main() async {
   index.writeAsStringSync(
     index.readAsStringSync().replaceFirst(
       '</body>',
-      """<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./offline.js');</script></body>""",
+      """<script>prepareOffline()</script></body>""",
     ),
   );
   print('Packaged worker and ${files.length} offline resources.');

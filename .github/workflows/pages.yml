@@ -1,0 +1,61 @@
+name: Publish offline game
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Check and build run for the current main commit
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch verified build from main
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+        run: |
+          [[ "$GITHUB_REF" == refs/heads/main && "$RUN" =~ ^[0-9]+$ ]]
+          gh run view "$RUN" -R "$GITHUB_REPOSITORY" --json headSha,event,workflowName,jobs |
+            jq -e --arg sha "$GITHUB_SHA" '.headSha == $sha and .event == "push" and .workflowName == "Check and build" and any(.jobs[]; .name == "verify" and .conclusion == "success")'
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n web -D site
+      - name: Fetch published web archive
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)+$ ]]
+          file="Sudoaptku-$TAG-web.zip"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$file" -p SHA256SUMS.txt
+          sha256sum --ignore-missing --check SHA256SUMS.txt
+          unzip -q "$file" -d site
+      - name: Serve under the repository path
+        run: |
+          sed -i 's|<base href="/">|<base href="/Sudoaptku/">|' site/index.html
+          grep -q '<base href="/Sudoaptku/">' site/index.html
+          for file in offline.js install.js main.dart.js puzzles.js manifest.json; do test -s "site/$file"; done
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -41,19 +41,20 @@ class Sudoaptku extends StatefulWidget {
 }
 
 class _AppState extends State<Sudoaptku> {
+  late var palette = widget.session.prefs.palette;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Sudoaptku',
     debugShowCheckedModeBanner: false,
     themeAnimationDuration: Duration.zero,
-    theme: appearance(widget.session.prefs.palette),
-    home: Play(widget, () => setState(() {})),
+    theme: appearance(palette),
+    home: Play(widget, (colors) => setState(() => palette = colors)),
   );
 }
 
 class Play extends StatefulWidget {
   final Sudoaptku app;
-  final VoidCallback theme;
+  final ValueChanged<(int, int)> theme;
   const Play(this.app, this.theme, {super.key});
   @override
   State<Play> createState() => _PlayState();
@@ -62,7 +63,7 @@ class Play extends StatefulWidget {
 class _PlayState extends State<Play> with WidgetsBindingObserver {
   final random = Random();
   bool waiting = false;
-  Session get session => widget.app.session;
+  late Session session = widget.app.session;
   Preferences get prefs => session.prefs;
   Game get g => session.game!;
   late final Timer timer;
@@ -203,10 +204,16 @@ class _PlayState extends State<Play> with WidgetsBindingObserver {
             if (choice == null || !mounted) return;
             await startGame(choice);
           case 'Settings':
-            await settings(context, session, () {
-              widget.theme();
+            final restored = await settings(context, session, () {
+              widget.theme(prefs.palette);
               update();
             });
+            if (restored != null && mounted) {
+              generation++;
+              session = restored;
+              widget.theme(prefs.palette);
+              replenish();
+            }
           case 'Sums':
             final c = g.puzzle.at[g.selected]!;
             final options = g.combinations();

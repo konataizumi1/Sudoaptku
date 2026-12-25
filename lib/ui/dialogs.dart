@@ -5,6 +5,7 @@ import '../game/session.dart';
 import '../release.dart';
 import 'theme.dart';
 import 'themes.dart';
+import 'offline_stub.dart' if (dart.library.js_interop) 'offline_web.dart';
 
 Future<(Mode, Level)?> chooseGame(BuildContext context, Game g) {
   var mode = g.puzzle.mode;
@@ -64,9 +65,13 @@ Future<(Mode, Level)?> chooseGame(BuildContext context, Game g) {
   );
 }
 
-Future<void> settings(BuildContext context, Session s, VoidCallback change) {
+Future<Session?> settings(
+  BuildContext context,
+  Session s,
+  VoidCallback change,
+) {
   final p = s.prefs;
-  return showDialog<void>(
+  return showDialog<Session>(
     context: context,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, refresh) {
@@ -106,6 +111,7 @@ Future<void> settings(BuildContext context, Session s, VoidCallback change) {
                     change();
                   },
                 ),
+                ?offlineTile(s),
                 toggle('Highlight peers', p.highlight, (v) => p.highlight = v),
                 toggle('Matching numbers', p.matching, (v) => p.matching = v),
                 toggle('Mark conflicts', p.conflicts, (v) => p.conflicts = v),
